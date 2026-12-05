@@ -1,0 +1,32 @@
+import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { usePageTitle } from '../hooks/usePageTitle';
+import { useSession } from '../hooks/useSession';
+import { describeApiError } from '../services/api';
+import { getPrivateReviews, moderateReview, reviewLabels, reviewStatuses, type ListedReview } from '../services/reviews';
+import { ReviewStars } from '../components/ReviewComponents';
+import '../styles/reviews.css';
+
+function Moderation({ row, onSaved }: { row: ListedReview; onSaved: () => Promise<void> }) {
+  const [reason, setReason] = useState(''), [error, setError] = useState(''), [busy, setBusy] = useState(false), lock = useRef(false);
+  async function perform(status: 'PUBLISHED' | 'REJECTED' | 'HIDDEN') {
+    if (lock.current) return;
+    if (status !== 'PUBLISHED' && reason.trim().length < 5) { setError('Nhập lý do từ chối/ẩn ít nhất 5 ký tự.'); return; }
+    lock.current = true; setBusy(true); setError('');
+    try { await moderateReview(row.id, { version: row.version, moderationStatus: status, ...(reason.trim() ? { reason: reason.trim() } : {}) }); await onSaved(); }
+    catch (e) { setError(describeApiError(e).message); }
+    finally { lock.current = false; setBusy(false); }
+  }
+  return <div className="review-moderation"><label className="review-field" htmlFor={`reason-${row.id}`}>Lý do kiểm duyệt {row.targetName}<input id={`reason-${row.id}`} aria-label={`Lý do kiểm duyệt ${row.targetName}`} value={reason} maxLength={500} disabled={busy} onChange={e => setReason(e.target.value)} /></label>{error && <p role="alert" className="review-error">{error}</p>}<div className="review-actions"><button className="button button-dark" disabled={busy || row.moderationStatus === 'PUBLISHED'} onClick={() => { void perform('PUBLISHED'); }}>{busy ? 'Đang lưu…' : 'Duyệt'} {row.targetName}</button><button className="button button-outline" disabled={busy || row.moderationStatus === 'REJECTED'} onClick={() => { void perform('REJECTED'); }}>Từ chối {row.targetName}</button>{row.moderationStatus === 'PUBLISHED' && <button className="button button-outline" disabled={busy} onClick={() => { void perform('HIDDEN'); }}>Ẩn {row.targetName}</button>}</div></div>;
+}
+export function ReviewManagementPage({ admin = false }: { admin?: boolean }) {
+  usePageTitle(admin ? 'Kiểm duyệt đánh giá' : 'Đánh giá của tôi');
+  const { user } = useSession();
+  const cache = useQueryClient(), [page, setPage] = useState(1), [status, setStatus] = useState(admin ? 'PENDING' : ''), [type, setType] = useState(''), [rating, setRating] = useState(''), [message, setMessage] = useState('');
+  const query = useQuery({ queryKey: ['reviews', admin ? 'admin' : 'mine', user?.id, page, status, type, rating], queryFn: () => getPrivateReviews({ page, ...(status ? { moderationStatus: status } : {}), ...(type ? { reviewType: type } : {}), ...(rating ? { rating: Number(rating) } : {}) }, admin), refetchInterval: 15000, enabled: Boolean(user) });
+  return <section className="container review-page"><header><span className="eyebrow">TIẾNG NÓI KHÁCH HÀNG MAISON</span><h1>{admin ? 'Kiểm duyệt đánh giá' : 'Đánh giá của tôi'}</h1><p>{admin ? 'Duyệt hoặc từ chối có lý do. Điểm số và nội dung của khách được giữ nguyên.' : 'Theo dõi trạng thái kiểm duyệt; mở chi tiết đơn để sửa trong thời hạn.'}</p><Link className="text-link" to={admin ? '/quan-tri' : '/tai-khoan/don-hang'}>{admin ? 'Về khu vực quản trị' : 'Xem đơn hàng của tôi'}</Link></header>
+    <div className="review-filters"><label>Trạng thái đánh giá<select aria-label="Trạng thái đánh giá" value={status} onChange={e => { setStatus(e.target.value); setPage(1); }}><option value="">Tất cả trạng thái</option>{reviewStatuses.map(s => <option key={s} value={s}>{reviewLabels[s]}</option>)}</select></label><label>Loại đánh giá<select aria-label="Loại đánh giá" value={type} onChange={e => { setType(e.target.value); setPage(1); }}><option value="">Món ăn và dịch vụ</option><option value="DISH">Món ăn</option><option value="SERVICE">Dịch vụ</option></select></label><label>Điểm đánh giá<select aria-label="Điểm đánh giá" value={rating} onChange={e => { setRating(e.target.value); setPage(1); }}><option value="">Tất cả điểm</option>{[1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{n} sao</option>)}</select></label></div>
+    {message && <p className="review-success" role="status">{message}</p>}{query.isPending ? <p role="status">Đang tải danh sách đánh giá…</p> : query.isError ? <div role="alert"><p>{describeApiError(query.error).message}</p><button className="button button-outline" onClick={() => { void query.refetch(); }}>Tải lại danh sách</button></div> : <><p role="status">{query.data.total} đánh giá</p>{!query.data.total && <div className="review-empty"><p>Chưa có đánh giá phù hợp bộ lọc.</p><button className="button button-outline" onClick={() => { setStatus(''); setType(''); setRating(''); setPage(1); }}>Xóa bộ lọc đánh giá</button></div>}<div className="review-admin-list">{query.data.data.map(row => <article className="review-card" key={`${row.id}-${row.version}`}><h2>{row.targetName}</h2><div className="review-meta"><ReviewStars rating={row.rating} /><span>{reviewLabels[row.moderationStatus]}</span><span>{row.reviewType === 'DISH' ? 'Món ăn' : 'Dịch vụ'}</span></div><p className="review-comment">{row.comment}</p>{row.moderationReason && <p>Lý do: {row.moderationReason}</p>}{admin && row.customer && <p className="review-help">Người gửi: {row.customer.fullName} · {row.customer.email}</p>}<p className="review-help">Đơn {row.orderCode} · {new Date(row.createdAt).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}</p>{admin ? <Moderation row={row} onSaved={async () => { setMessage('Đã cập nhật kiểm duyệt và thống kê công khai.'); await cache.invalidateQueries({ queryKey: ['reviews'] }); }} /> : row.orderId && <Link className="text-link" to={`/tai-khoan/don-hang/${row.orderId}`}>{row.canEdit ? 'Xem / sửa tại chi tiết đơn' : 'Xem chi tiết đơn'}</Link>}</article>)}</div><nav className="review-actions" aria-label="Phân trang quản lý đánh giá"><button className="button button-outline" disabled={page <= 1 || query.isFetching} onClick={() => setPage(v => v - 1)}>Trang trước</button><span>Trang {page}</span><button className="button button-outline" disabled={page * query.data.pageSize >= query.data.total || query.isFetching} onClick={() => setPage(v => v + 1)}>Trang sau</button></nav></>}
+  </section>;
+}

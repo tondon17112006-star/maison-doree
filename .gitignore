@@ -1,0 +1,60 @@
+# Dependencies and generated builds
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+apps/api/src/generated/
+apps/api/generated/
+server/src/generated/
+client/.vite/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.ppk
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+credentials.json
+credentials.*.json
+service-account*.json
+service_account*.json
+*.secrets.json
+.npmrc.local
+
+# Runtime data, uploads and database backups
+var/
+uploads/
+logs/
+*.log
+*.bak
+*.trn
+*.mdf
+*.ldf
+*.bacpac
+*.dacpac
+*.dump
+
+# Editor and operating system files
+.idea/
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local validation output; retain authored reports in docs/
+artifacts/
+playwright-report/
+test-results/

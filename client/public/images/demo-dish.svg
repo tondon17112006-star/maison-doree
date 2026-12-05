@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title description">
+  <title id="title">Maison Dorée — ảnh minh họa demo</title>
+  <desc id="description">Hình đĩa và bộ đồ ăn trên nền kem. Đây là placeholder, không phải ảnh món ăn thực tế.</desc>
+  <rect width="1200" height="800" fill="#F7F1E8"/>
+  <rect x="30" y="30" width="1140" height="740" rx="8" fill="none" stroke="#C6A667" stroke-width="2"/>
+  <circle cx="600" cy="370" r="215" fill="#FFFDF8" stroke="#C6A667" stroke-width="3"/>
+  <circle cx="600" cy="370" r="170" fill="none" stroke="#E5D6BC" stroke-width="2"/>
+  <path d="M290 190v145m-26-145v85q0 28 26 28t26-28v-85m-26 145v205M902 190q-28 70-28 145h28v205m0-350v145" fill="none" stroke="#C6A667" stroke-width="8" stroke-linecap="round"/>
+  <text x="600" y="390" text-anchor="middle" fill="#38261F" font-family="Georgia,serif" font-size="76">M D</text>
+  <text x="600" y="650" text-anchor="middle" fill="#38261F" font-family="Georgia,serif" font-size="34">MAISON DORÉE</text>
+  <text x="600" y="700" text-anchor="middle" fill="#722F37" font-family="Arial,sans-serif" font-size="24">DEMO · PLACEHOLDER</text>
+</svg>

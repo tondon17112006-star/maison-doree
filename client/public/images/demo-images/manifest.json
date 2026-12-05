@@ -1,0 +1,789 @@
+{
+  "label": "Illustrative concept photography; not actual restaurant photography",
+  "generatedOn": "2026-11-30",
+  "optimization": "Chrome canvas WebP .84; centered crop; 640/1280px",
+  "images": [
+    {
+      "name": "story-hero",
+      "kind": "story",
+      "generator": "built-in imagegen",
+      "originalSha256": "16b59a610d985bf82aa367d264b87dc008d1f534e7144fe543ab7d8254670c87",
+      "prompt": "Use case: photorealistic-natural. Create a single wide landscape editorial photograph for the Maison Dorée Asian-European fine dining restaurant website About hero. Warm walnut paneling, cream linen tablecloths, understated brass lighting, burgundy accents, beautiful natural evening window light, an intimate elegant dining room with neatly laid tables, tasteful greenery, subtle Vietnamese-French character. Camera eye level with deep perspective, impeccably realistic materials, restrained luxury, inviting and calm, no people, no logos, no text, no watermark. Image is illustrative concept imagery, not documentary. Aspect ratio 3:2, photographic quality, composed to crop elegantly to 16:9.",
+      "files": [
+        {
+          "url": "/images/demo-images/story-hero-640.webp",
+          "width": 640,
+          "height": 360,
+          "bytes": 44550,
+          "sha256": "c2f9bf260d57be0417bfb9c9a679b7c88548fc33971c056fb1e9e55846b15c31"
+        },
+        {
+          "url": "/images/demo-images/story-hero-1280.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 125146,
+          "sha256": "c725ff8bd380e51b060f8471c9e401c2af63a0c0728683a4ded38d2f628d5b4d"
+        }
+      ]
+    },
+    {
+      "name": "story-table",
+      "kind": "story",
+      "generator": "built-in imagegen",
+      "originalSha256": "b64141d6bd26bbf11ae4703795dd8b57ad121ade0ec85aa90530cf739eca656b",
+      "prompt": "Use case: photorealistic-natural. A landscape editorial restaurant detail photograph for the Maison Dorée illustrative concept website: a beautifully set table with cream linen, warm walnut chair, delicate wine glass, understated brass cutlery and a small burgundy flower arrangement, soft natural evening window light, inviting Asian-European fine dining mood, intimate restrained luxury, shallow depth of field with the whole place setting visible and breathing room for a 4:3 crop. No people, no text, no logos, no watermark. Realistic photography.",
+      "files": [
+        {
+          "url": "/images/demo-images/story-table-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 36648,
+          "sha256": "92e267c63c95c5a74c4a155e9ef77068be2ede1c98c213d2cfafae0f8c453f9e"
+        },
+        {
+          "url": "/images/demo-images/story-table-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 103694,
+          "sha256": "ebe396f3c32e48b09c211b87b35219117e5ab458d2c5e8f3bfc14a6b654d3a8e"
+        }
+      ]
+    },
+    {
+      "name": "story-cuisine",
+      "kind": "story",
+      "generator": "built-in imagegen",
+      "originalSha256": "1d7bd957138aa3784f4ea52fefe0fa64ac7c93df2db31f41d42ce1033998e7e4",
+      "prompt": "Use case: photorealistic-natural. A landscape editorial food photograph for Maison Dorée illustrative restaurant concept: an exquisite Asian-European tasting plate, seared scallops with a golden crust, silky cauliflower puree, delicate herbs and small citrus sauce accents on a warm ivory ceramic plate. Walnut tabletop, cream linen edge and a soft brass accent, natural window light, sophisticated but believable plating, entire dish visible with generous breathing room for a 4:3 crop. No text, logos, watermark or hands. Realistic fine dining photography.",
+      "files": [
+        {
+          "url": "/images/demo-images/story-cuisine-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 42210,
+          "sha256": "87a46965ec3ede553af3f724d1c0b48474f9a5803a0f088529f2671604b85287"
+        },
+        {
+          "url": "/images/demo-images/story-cuisine-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 139446,
+          "sha256": "71fca3627cab418a8dcae425a72513e3bb001f818e84c576e94ce15f11fca5c0"
+        }
+      ]
+    },
+    {
+      "name": "story-craft",
+      "kind": "story",
+      "generator": "built-in imagegen",
+      "originalSha256": "f3608ff6b4ae8b1b86202d5f6918a080490d6dc188e356d8fbad169e4698e77d",
+      "prompt": "Use case: photorealistic-natural. A landscape close-up editorial photograph for the Maison Dorée illustrative Asian-European fine dining concept website. Only a chef's clean hands and white jacket sleeve carefully finishing a beautiful plated fish dish with herbs using tweezers, in a warm softly lit professional kitchen, muted ivory and walnut tones, discreet brass detail, calm care and hospitality, authentic food texture, composition with breathing room for a 4:3 crop. No visible face, text, logos or watermark. Photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/story-craft-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 30282,
+          "sha256": "82193cf0c60555935de4c02a1009310d8cd011096dec148cfcacbc46b2923e1c"
+        },
+        {
+          "url": "/images/demo-images/story-craft-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 83842,
+          "sha256": "59db262168d9734134f7a79ec3de857365f619eb7548eb8ba6884017afe63a7b"
+        }
+      ]
+    },
+    {
+      "name": "bruschetta-ca-chua",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "dee0731540cbd60bf33d13f958fa38821d188f10ea703d83d3a67c8772fb41b7",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of five rustic toasted baguette bruschetta topped with ripe diced tomatoes, basil and olive oil, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/bruschetta-ca-chua-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 46930,
+          "sha256": "03cd3a048ce07282b7be1c6a6c6c697c4814bd7856a256deca0cba2201234c48"
+        },
+        {
+          "url": "/images/demo-images/bruschetta-ca-chua-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 143410,
+          "sha256": "91d364b558b54b6a3a827cbc8012e93fb4b9612f5d8caaef571435ece50972fb"
+        }
+      ]
+    },
+    {
+      "name": "carpaccio-bo",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "18a4925808a0c34f72040c9a7d02ada53979fbea4e09bf9950108840a25e2d4a",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of thin slices of raw beef carpaccio with arugula, parmesan shavings and capers, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/carpaccio-bo-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 47372,
+          "sha256": "285479352e0c17556138f4e0a1b017bc06d5fa6d5231a140cb635d9f362434be"
+        },
+        {
+          "url": "/images/demo-images/carpaccio-bo-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 147690,
+          "sha256": "693fa673a7c37ef21db2ac3efa3f47aee8d4e9b212902d3572badd0bff648cea"
+        }
+      ]
+    },
+    {
+      "name": "cha-gio-hai-san",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "592d07e9d2ae7a7c67404f71f5bc90ee3557eb8560dd7a15ae16b45697e30fc3",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of golden Vietnamese seafood fried spring rolls with fresh herbs and a small dipping sauce, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/cha-gio-hai-san-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 42038,
+          "sha256": "2301e7950a49af4636f8688f6b0cd0b4e8f580c8c2dde27e6f934ce9a3ac293c"
+        },
+        {
+          "url": "/images/demo-images/cha-gio-hai-san-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 138312,
+          "sha256": "5eead8aaffb46deeb6ab1565949ffa04279623167827065f635b240a9b574f9e"
+        }
+      ]
+    },
+    {
+      "name": "goi-ngo-sen-tom-thit",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "3b36f5f0d6a99e9ad5496fc57c8f6e162f92b4d67ea2760beb3b3fdf17fea465",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of Vietnamese lotus stem salad with pink cooked shrimp, thin pork slices, herbs and peanuts, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/goi-ngo-sen-tom-thit-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 39120,
+          "sha256": "74e1ff34469c6afef062b514e7a5a15b6a0dfa660eeb23115fb818c40e5076b6"
+        },
+        {
+          "url": "/images/demo-images/goi-ngo-sen-tom-thit-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 117758,
+          "sha256": "adbf8cca6d92d634866e412e5128d8f8783c87e2e67c234a8a9f416ab9e0cc9c"
+        }
+      ]
+    },
+    {
+      "name": "salad-caesar",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "3fe1b546e66155660b37ab039c736380aaed749fd07cbe5d216c119043e2cef2",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of Caesar salad with romaine lettuce, parmesan shavings, golden croutons and creamy dressing, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/salad-caesar-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 40948,
+          "sha256": "a362408b36903af8fecf64eac4c7d3dc24cb336ae42fde89c99a4cf272f0b750"
+        },
+        {
+          "url": "/images/demo-images/salad-caesar-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 132926,
+          "sha256": "378d1d09c1e8b8e769ded900b10203a3c14245c18f8cb645770df993c7e8ee20"
+        }
+      ]
+    },
+    {
+      "name": "sup-bi-do-kem",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "d982779fd114ed0bcdef51d3c811a8747ac4f66199642bb5d1f91793ee6d8468",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of silky orange pumpkin cream soup with a swirl of cream and toasted pumpkin seeds in a bowl, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/sup-bi-do-kem-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 31390,
+          "sha256": "47352f304a5648fd6b1b4f5ecdd99d93edad5ac8e10ce8c819cb72a1987cb2d2"
+        },
+        {
+          "url": "/images/demo-images/sup-bi-do-kem-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 96922,
+          "sha256": "9b2b595e3b724b1506e08ed9cd3a40da7aa54011c22e24215d985dc680a93644"
+        }
+      ]
+    },
+    {
+      "name": "sup-ga-ngo-nam",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "ab19554601843917932325a201f50847bd4a12a9618854f8d64984b4ddcc8f51",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of Vietnamese chicken sweetcorn mushroom soup with delicate chicken shreds in a bowl, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/sup-ga-ngo-nam-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 34920,
+          "sha256": "aad06e4c85b15146a1e2bbf8cf399b610943cc34f54b41c29ff00f32ab329608"
+        },
+        {
+          "url": "/images/demo-images/sup-ga-ngo-nam-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 109034,
+          "sha256": "c46495326172a9e2b11347a0bb03fee543ce6bfa3c4c4d81a1a421e3bafb728d"
+        }
+      ]
+    },
+    {
+      "name": "sup-hai-san-chua-cay",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "2ce38a045f06482b44bf376b2f61c089944a349ca582caa2dd911345b33f17fb",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of Asian hot and sour seafood soup with shrimp, mussels, mushrooms and herbs in a bowl, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/sup-hai-san-chua-cay-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 41686,
+          "sha256": "e785e7ed7cf8694cd505badbc0aeb69272e8534b988a833fa5b95320797341ee"
+        },
+        {
+          "url": "/images/demo-images/sup-hai-san-chua-cay-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 128922,
+          "sha256": "1573ee5fa1d2e52b714f6d26583a3272979492c43dd27cde059305684660e5af"
+        }
+      ]
+    },
+    {
+      "name": "sup-hanh-tay",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "e906196df060a19c7388a13b9a2230b7b478d4f95d19dc1d3196495e450ab668",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of French onion soup with golden gruyere cheese melted over a toasted baguette slice in a small ceramic crock, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/sup-hanh-tay-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 35898,
+          "sha256": "72104260201eee83496515308f095808cb190f2dbbcc6b6d41770bee36bb5195"
+        },
+        {
+          "url": "/images/demo-images/sup-hanh-tay-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 122956,
+          "sha256": "959972725a6fa34085d995cb1fd522fdca133978db98c77805b50a4cd83e561c"
+        }
+      ]
+    },
+    {
+      "name": "sup-kem-nam",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "cfd51f641b3379a9e13c4160d74ba373fff3a475548de78748d30e8d5646d893",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of velvety mushroom cream soup garnished with sauteed mushrooms and thyme in a bowl, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/sup-kem-nam-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 33224,
+          "sha256": "c1ebe7406e797db49b33fab447d830db3821274a0b55bdda5afee54ee568275c"
+        },
+        {
+          "url": "/images/demo-images/sup-kem-nam-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 112022,
+          "sha256": "bd910c974096126101c7c9653f4d8331dc1c8158b7f8b655e34a46202ca90e5a"
+        }
+      ]
+    },
+    {
+      "name": "bo-luc-lac",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "165194efc27d2a1969dd3f6834a59109366553d511506c0b6429520c1482263f",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of Vietnamese shaking beef, seared beef cubes with bell peppers, onion and fresh watercress, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/bo-luc-lac-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 46608,
+          "sha256": "5e9188cc989403e83f897429ea1f58d792cd2b395bbe8a8878efad1201fa8b35"
+        },
+        {
+          "url": "/images/demo-images/bo-luc-lac-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 145108,
+          "sha256": "40133694af0b5aab314d6d74c68a0bb83f3f11517e47432d4dc4d855e11cf6be"
+        }
+      ]
+    },
+    {
+      "name": "ca-hoi-sot-teriyaki",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "85c5091cc8209042975b026785b3c2365ffcc43b065129e6f3e374188fdf1c80",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of a glazed teriyaki salmon fillet with sesame, greens and a neat serving of rice, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/ca-hoi-sot-teriyaki-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 41124,
+          "sha256": "be416a9d3e25bab120356e84e370d6bd784bb61298f80286e1b685b1c93002d0"
+        },
+        {
+          "url": "/images/demo-images/ca-hoi-sot-teriyaki-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 128950,
+          "sha256": "a651a03429d566e3e5b1f42cbb08c5f7ca7653d062720315e788bfb88e510501"
+        }
+      ]
+    },
+    {
+      "name": "com-chien-hai-san",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "ff8070cdbcc2e6ad4537132fcada7bd2550861b174dc6dd6d3542141bf22d92b",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of Vietnamese seafood fried rice with shrimp, squid, egg, peas and spring onion, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/com-chien-hai-san-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 42232,
+          "sha256": "ef55b2861b1d092bebc950c0ec4961f837e61dacfaff5de08cb06ead7a7bf757"
+        },
+        {
+          "url": "/images/demo-images/com-chien-hai-san-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 126100,
+          "sha256": "25ba42ebbd1f61d790f21cb592d33c64ee368a404eefec9f85524ce08226f0bb"
+        }
+      ]
+    },
+    {
+      "name": "mi-xao-gion-hai-san",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "b7bdc7ff31f4f91010b93b85b33a939dc46facf44aaced0c1f2a3489674327de",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of a nest of crispy golden noodles with shrimp, squid, bok choy and glossy light seafood sauce, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/mi-xao-gion-hai-san-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 34014,
+          "sha256": "516ef5a2f6ab6e48dd69a90a6003a5ee500963c472c196a898b5e3860b9c25af"
+        },
+        {
+          "url": "/images/demo-images/mi-xao-gion-hai-san-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 104830,
+          "sha256": "db1057647a9ee2580a9ccf980ef05282011a6f281a840e47a7f84966f1716f31"
+        }
+      ]
+    },
+    {
+      "name": "vit-quay-sot-cam",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "400cf8ffbf56578ba131b29f45bbfeecfcfb522a4a9c8a1cc8734d98c0358ec2",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of crispy roast duck pieces with orange sauce and tender seasonal vegetables, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/vit-quay-sot-cam-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 37698,
+          "sha256": "e84087cb638939185fb65f069f3f26cd969d40dd8c94f0410d28772aecc3fa11"
+        },
+        {
+          "url": "/images/demo-images/vit-quay-sot-cam-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 118070,
+          "sha256": "771aa8a33cabd830a1f470542c70f8e3e190346084237d1826d9121808b4c02f"
+        }
+      ]
+    },
+    {
+      "name": "bo-than-sot-tieu",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "35c127013db7f0e9d7ab2d3a6b884323f4ea55c520f5f085f5171f8172837d1e",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of seared beef tenderloin steak with peppercorn sauce, potato puree and green beans, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/bo-than-sot-tieu-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 40210,
+          "sha256": "b09307440b0f61950ba80d8fe11bcbf7e036dc1569b1bf61aeae55c249aaeabf"
+        },
+        {
+          "url": "/images/demo-images/bo-than-sot-tieu-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 127530,
+          "sha256": "8d2a4403fec3b6868c823d7ada20203d28ff1cde33d7efde690f7afb8a905ac1"
+        }
+      ]
+    },
+    {
+      "name": "ca-tuyet-bo-chanh",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "8754f0fcc4508895519e40c9731a68287492956a40c33800d77acfd0f9d3ed6b",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of a thick oven roasted cod fillet with lemon butter sauce, asparagus and baby potatoes, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/ca-tuyet-bo-chanh-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 44232,
+          "sha256": "1911a5d60da8ab34eb5c7d1a3f3077adb9d4a0bf9d0f466a22393928481a7bd7"
+        },
+        {
+          "url": "/images/demo-images/ca-tuyet-bo-chanh-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 138400,
+          "sha256": "63d14f5d912222c033cc1cbdac581e5cb5894a93c87e5a2a7ceedc2a5fb20130"
+        }
+      ]
+    },
+    {
+      "name": "pasta-kem-nam",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "5d08b7c7f47bf76c4b56f77d374269e8ccf0b96cd983e0afa1ae1be2e9ac18bf",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of tagliatelle pasta in creamy mushroom sauce with parmesan and thyme, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/pasta-kem-nam-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 39388,
+          "sha256": "5f3bc5ed5e42c5691947b1306751b46af7c755d1a1699092bd1125a6cab9c1b3"
+        },
+        {
+          "url": "/images/demo-images/pasta-kem-nam-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 126546,
+          "sha256": "a7e5eab870598e80c0a784d08501d5e2af2fa4cfdcaa06d44087d6aeb0426eed"
+        }
+      ]
+    },
+    {
+      "name": "pasta-tom-ca-chua",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "e40498d1f5774e6ada8ff8df64590f386e14e5d2fa4270f742c6d46a65efee4a",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of spaghetti with large cooked shrimp in a rich tomato sauce with basil, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/pasta-tom-ca-chua-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 47010,
+          "sha256": "f427a4ff80cb50a2c7e9a4348905d36129417d6da945e0bc8a1d1796a6559047"
+        },
+        {
+          "url": "/images/demo-images/pasta-tom-ca-chua-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 147070,
+          "sha256": "1ae4b0b1f15ff0570c9731a25579a017d6e0e6deb3152676e081a6e5cc38778c"
+        }
+      ]
+    },
+    {
+      "name": "uc-vit-sot-vang-do",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "0194b8946b8a2a6e48f0c16f4f692036e60e255151a272e405fb68b1895b83d8",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of sliced medium rare duck breast with a dark red wine reduction, potato puree and vegetables, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/uc-vit-sot-vang-do-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 39478,
+          "sha256": "cd1201f2dbfd2b6ea41027eaafacc9417f747306a4a4d7af92c55f6bad5e1610"
+        },
+        {
+          "url": "/images/demo-images/uc-vit-sot-vang-do-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 129512,
+          "sha256": "7ec8db89262c42b461ad3ba68658b945a422b97dd32f6ebe83f579027091000e"
+        }
+      ]
+    },
+    {
+      "name": "banh-tiramisu",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "41f75db11d33e35c50e9b2b271bd17b3efb88c9d5a443e2609ec794037ac22c2",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of a rectangular slice of Italian tiramisu with distinct cream and coffee sponge layers and cocoa dusting, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/banh-tiramisu-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 48666,
+          "sha256": "68d1a1e685547971c8e3b96d837df4b0dc2b92a945b149a405b42de53169796a"
+        },
+        {
+          "url": "/images/demo-images/banh-tiramisu-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 156980,
+          "sha256": "d9f8204553a57b82705f398ad34df3ffe69e4bebd0febd297993f5e768d9ade2"
+        }
+      ]
+    },
+    {
+      "name": "kem-chay-vanilla",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "2d56174f1d83ef1ffa44e3404c1b917f83dd4378c2ca1edc096a01012d2665e5",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of vanilla creme brulee with a crisp caramelized sugar surface in a small ceramic ramekin, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/kem-chay-vanilla-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 33186,
+          "sha256": "c55754ccbbbe9fad121874ecbc62867f749a8c80b2ee0c046444edcaf014abf0"
+        },
+        {
+          "url": "/images/demo-images/kem-chay-vanilla-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 103770,
+          "sha256": "02d06375fdbd00e5feee62f41673673b42c27582b4c32365565986840ac08d1d"
+        }
+      ]
+    },
+    {
+      "name": "kem-vanilla",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "bf21bef6243e22aca735236e34cb37aeb174ea3568ee93f62b15294190949094",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of three scoops of premium vanilla ice cream with vanilla bean specks in an elegant coupe, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/kem-vanilla-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 27488,
+          "sha256": "1402c6145ff08f05e0f1f99880352ff33516ddbff19fd405320cc4147c0d6726"
+        },
+        {
+          "url": "/images/demo-images/kem-vanilla-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 86328,
+          "sha256": "1ea7162a44695ed325bb9d61e71ea7890df8a7154fbae76c2dfe9c378c7c8878"
+        }
+      ]
+    },
+    {
+      "name": "mochi-matcha",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "400e1953d8661c43cba1a0ca7c7680540909e7584ddaebe82ca4eae807aa6095",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of three Japanese matcha mochi, one cut open showing pale green filling, with a light dusting of matcha, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/mochi-matcha-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 30540,
+          "sha256": "76df72a3e74985c9e2dfe70d2af8e86d175ff56273094d613eb1a6fb080a0b1a"
+        },
+        {
+          "url": "/images/demo-images/mochi-matcha-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 97188,
+          "sha256": "ab5e2ec892b65cd09fb6af5dfce6170dc54f4d9acc1733da20d9832994c3c6dc"
+        }
+      ]
+    },
+    {
+      "name": "panna-cotta-dau",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "874035284952aea9ba7364055284f6bfac18a0a88b033a1df67af968266e91b0",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of a creamy panna cotta with strawberry coulis and fresh strawberries, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/panna-cotta-dau-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 34978,
+          "sha256": "48cca551cdada33d30125940ba52ecfe855e0cdea5d112016775094975327ff0"
+        },
+        {
+          "url": "/images/demo-images/panna-cotta-dau-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 110000,
+          "sha256": "75b8e0f473e3684b3007903ed626f52846ea35b570325d3e4c3efbeb7a8a3ba6"
+        }
+      ]
+    },
+    {
+      "name": "ca-phe-espresso",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "ec68fc89ffcb4139140f9cb1d392fb506cba7708b432239dc12cfc409a5aef8e",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of a small porcelain demitasse cup of espresso with rich golden crema and a saucer, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/ca-phe-espresso-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 34708,
+          "sha256": "f48e4fee1e846ec1a71810f0995b248940b63844626b727c40f43a94db9dfac7"
+        },
+        {
+          "url": "/images/demo-images/ca-phe-espresso-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 110744,
+          "sha256": "bddb3f7c05b130971ec77263641634923ca4ef6753b78e7fac3ea3ac8ef1aea1"
+        }
+      ]
+    },
+    {
+      "name": "nuoc-ep-cam",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "4d4d0f04973037c619ec9731686b72ab46542064bcfa4c67d775bc40a119b243",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of a clear elegant glass of freshly pressed orange juice beside half a fresh orange, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/nuoc-ep-cam-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 31432,
+          "sha256": "095f83f113673ae838270cccd6bb23ce14bdd36cf565d2372847ac1e47a48d7b"
+        },
+        {
+          "url": "/images/demo-images/nuoc-ep-cam-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 94268,
+          "sha256": "732fa45694d73d2ef180fc462aca404d4b2aea952de1d221fea79b10d251f3fd"
+        }
+      ]
+    },
+    {
+      "name": "soda-chanh",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "804efb7f4f27cb1b90ae6607d1381c134811364111f51980603f443179ec884a",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of a tall glass of sparkling lime soda with ice, lime slices, mint and delicate condensation, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/soda-chanh-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 32126,
+          "sha256": "55203b130488a4c20f5b5f965316280b8faf12de6ce68df7c40f551c01e1e6cd"
+        },
+        {
+          "url": "/images/demo-images/soda-chanh-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 108172,
+          "sha256": "3362bf116176203c45af99828b42a29bcd13d0e67100fa27daabaa8073f96f8f"
+        }
+      ]
+    },
+    {
+      "name": "tra-dao",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "cb779a954304f73eabc6eeb737641c70c4009e7f155dd6594c8fbde7b1aae355",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of an elegant glass of iced peach tea with peach slices and a small sprig of mint, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/tra-dao-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 27484,
+          "sha256": "ba0f082cb5e1522c33aa6c7ddf7dc58a47eece11d6431aff46ad7f40eac382d6"
+        },
+        {
+          "url": "/images/demo-images/tra-dao-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 88584,
+          "sha256": "a6ce839a31dae49f5456c6a4b0f772c4496b7d587921f81b2503b86125271acf"
+        }
+      ]
+    },
+    {
+      "name": "tra-sen",
+      "kind": "dish",
+      "generator": "built-in imagegen",
+      "originalSha256": "6f93b2378134c08fa069f2e69a4507536f7359efb25bc2d3a833b90dcf911026",
+      "prompt": "Use case: photorealistic-natural. One editorial food photograph of Vietnamese lotus tea in an elegant porcelain cup and a small teapot with a subtle lotus bloom, for the illustrative demo menu of Maison Dorée Asian-European fine dining restaurant. Make the actual named food unmistakable, appetizing and realistically cooked. Warm ivory handcrafted ceramic, subtle walnut tabletop, softly blurred cream background, warm natural side light, restrained brass accent, consistent refined restaurant styling. Three-quarter overhead camera, entire plate or bowl or glass fully visible, generous breathing room on all sides for a 4:3 crop, centered composition. A single dish, no unrelated foods, no text, no logo, no watermark, no hands. Wide landscape 3:2 photograph, natural photographic realism.",
+      "files": [
+        {
+          "url": "/images/demo-images/tra-sen-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 29828,
+          "sha256": "d54754e263b2c46cb4724d54e1ce1f8c6d84a852e830c7c510ffddd8b1d98d7d"
+        },
+        {
+          "url": "/images/demo-images/tra-sen-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 94444,
+          "sha256": "b092f55c5225b5e45a29458a9f62cbd972fdaeb547c7fd4c7eeeeb11cd982811"
+        }
+      ]
+    }
+  ]
+}

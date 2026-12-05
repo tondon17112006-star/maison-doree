@@ -1,0 +1,722 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../server/src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "sqlserver"
+}
+
+// Statuses are bounded strings with SQL CHECK constraints in constraints.sql.
+// Money is integer VND in Decimal(18,0). All DateTime values represent UTC.
+// Nullable identity/provider uniqueness uses filtered SQL indexes, not @unique.
+
+model Role {
+  code        String   @id @db.NVarChar(20)
+  name        String   @db.NVarChar(60)
+  description String?  @db.NVarChar(500)
+  isSystem    Boolean  @default(true)
+  createdAt   DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  updatedAt   DateTime @updatedAt @db.DateTime2
+  users       User[]
+  @@map("Roles")
+}
+
+model User {
+  id              String   @id @default(uuid()) @db.UniqueIdentifier
+  roleCode        String   @default("CUSTOMER") @db.NVarChar(20)
+  fullName        String   @db.NVarChar(150)
+  email           String?  @db.NVarChar(320)
+  phone           String?  @db.NVarChar(20)
+  passwordHash    String?  @db.NVarChar(255)
+  status          String   @default("ACTIVE") @db.NVarChar(20)
+  emailVerifiedAt DateTime? @db.DateTime2
+  phoneVerifiedAt DateTime? @db.DateTime2
+  failedLoginCount Int      @default(0)
+  lockedUntil     DateTime? @db.DateTime2
+  isDemo          Boolean  @default(false)
+  version         Int      @default(1)
+  createdAt       DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  updatedAt       DateTime @updatedAt @db.DateTime2
+  deletedAt       DateTime? @db.DateTime2
+  role            Role @relation(fields: [roleCode], references: [code], onDelete: NoAction, onUpdate: NoAction)
+  addresses       UserAddress[]
+  refreshTokens   RefreshToken[]
+  otpVerifications OTPVerification[]
+  oauthAccounts   OAuthAccount[]
+  resetGrants     PasswordResetGrant[]
+  authAttempts    AuthAttempt[]
+  reservations    Reservation[] @relation("ReservationCustomer")
+  createdReservations Reservation[] @relation("ReservationCreator")
+  reservationHistories ReservationStatusHistory[]
+  orders          Order[] @relation("OrderCustomer")
+  createdOrders   Order[] @relation("OrderCreator")
+  orderHistories  OrderStatusHistory[]
+  reviews         Review[]
+  redemptions     PromotionRedemption[]
+  notifications   Notification[]
+  auditLogs       AuditLog[]
+  uploads         UploadAsset[]
+  evidenceConfirmed ManualPaymentEvidence[]
+  refundsRequested Refund[] @relation("RefundRequester")
+  refundsVerified Refund[] @relation("RefundVerifier")
+  settingsUpdated RestaurantSetting[]
+  idempotencyRecords IdempotencyRecord[]
+  @@index([roleCode, status])
+  @@index([createdAt])
+  @@map("Users")
+}
+
+model UserAddress {
+  id            String @id @default(uuid()) @db.UniqueIdentifier
+  userId        String @db.UniqueIdentifier
+  label         String? @db.NVarChar(80)
+  recipientName String @db.NVarChar(150)
+  phone         String @db.NVarChar(20)
+  addressLine1  String @db.NVarChar(300)
+  addressLine2  String? @db.NVarChar(300)
+  ward          String? @db.NVarChar(100)
+  district      String? @db.NVarChar(100)
+  city          String @db.NVarChar(100)
+  countryCode   String @default("VN") @db.NVarChar(2)
+  isDefault     Boolean @default(false)
+  createdAt     DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  updatedAt     DateTime @updatedAt @db.DateTime2
+  deletedAt     DateTime? @db.DateTime2
+  user          User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([userId, deletedAt])
+  @@map("UserAddresses")
+}
+
+model RefreshToken {
+  id           String @id @default(uuid()) @db.UniqueIdentifier
+  userId       String @db.UniqueIdentifier
+  familyId     String @db.UniqueIdentifier
+  tokenHash    String @unique @db.NVarChar(128)
+  expiresAt    DateTime @db.DateTime2
+  revokedAt    DateTime? @db.DateTime2
+  replacedById String? @db.UniqueIdentifier
+  lastUsedAt   DateTime? @db.DateTime2
+  userAgentHash String? @db.NVarChar(128)
+  ipHash       String? @db.NVarChar(128)
+  createdAt    DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  user         User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  replacedBy   RefreshToken? @relation("RefreshRotation", fields: [replacedById], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  previousTokens RefreshToken[] @relation("RefreshRotation")
+  @@index([userId, revokedAt, expiresAt])
+  @@index([familyId])
+  @@index([replacedById])
+  @@map("RefreshTokens")
+}
+
+model OTPVerification {
+  id              String @id @default(uuid()) @db.UniqueIdentifier
+  userId          String? @db.UniqueIdentifier
+  channel         String @db.NVarChar(10)
+  purpose         String @db.NVarChar(30)
+  destinationNormalized String @db.NVarChar(320)
+  codeHmac        String @db.NVarChar(128)
+  expiresAt       DateTime @db.DateTime2
+  attempts        Int @default(0)
+  maxAttempts     Int @default(5)
+  consumedAt      DateTime? @db.DateTime2
+  resendAfter     DateTime @db.DateTime2
+  createdAt       DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  user            User? @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([destinationNormalized, purpose, expiresAt])
+  @@index([userId])
+  @@map("OTPVerifications")
+}
+
+model OAuthAccount {
+  id              String @id @default(uuid()) @db.UniqueIdentifier
+  userId          String @db.UniqueIdentifier
+  provider        String @db.NVarChar(20)
+  providerSubject String @db.NVarChar(200)
+  createdAt       DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  user            User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@unique([provider, providerSubject])
+  @@index([userId])
+  @@map("OAuthAccounts")
+}
+
+model OAuthFlow {
+  id                   String @id @default(uuid()) @db.UniqueIdentifier
+  stateHash            String @unique @db.NVarChar(128)
+  nonceHash            String @db.NVarChar(128)
+  browserBindingHash   String @db.NVarChar(128)
+  encryptedPkceVerifier Bytes? @db.VarBinary(Max)
+  encryptionKeyId      String @db.NVarChar(80)
+  nonce                Bytes? @db.VarBinary(32)
+  authTag              Bytes? @db.VarBinary(32)
+  expiresAt            DateTime @db.DateTime2
+  consumedAt           DateTime? @db.DateTime2
+  createdAt            DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  @@index([expiresAt])
+  @@map("OAuthFlows")
+}
+
+model PasswordResetGrant {
+  id         String @id @default(uuid()) @db.UniqueIdentifier
+  userId     String @db.UniqueIdentifier
+  tokenHash  String @unique @db.NVarChar(128)
+  expiresAt  DateTime @db.DateTime2
+  consumedAt DateTime? @db.DateTime2
+  createdAt  DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  user       User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([userId, expiresAt])
+  @@map("PasswordResetGrants")
+}
+
+model AuthAttempt {
+  id             String @id @default(uuid()) @db.UniqueIdentifier
+  userId         String? @db.UniqueIdentifier
+  identifierHash String @db.NVarChar(128)
+  ipHash         String @db.NVarChar(128)
+  action         String @db.NVarChar(30)
+  succeeded      Boolean
+  createdAt      DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  user           User? @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([identifierHash, action, createdAt])
+  @@index([ipHash, createdAt])
+  @@index([userId])
+  @@map("AuthAttempts")
+}
+
+model Category {
+  id          String @id @default(uuid()) @db.UniqueIdentifier
+  slug        String @unique @db.NVarChar(120)
+  name        String @db.NVarChar(150)
+  description String? @db.NVarChar(1000)
+  sortOrder   Int @default(0)
+  isActive    Boolean @default(true)
+  isDemo      Boolean @default(false)
+  version     Int @default(1)
+  createdAt   DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  updatedAt   DateTime @updatedAt @db.DateTime2
+  deletedAt   DateTime? @db.DateTime2
+  items       MenuItem[]
+  promotions  PromotionCategory[]
+  @@index([isActive, sortOrder])
+  @@map("Categories")
+}
+
+model MenuItem {
+  id          String @id @default(uuid()) @db.UniqueIdentifier
+  categoryId  String @db.UniqueIdentifier
+  slug        String @unique @db.NVarChar(150)
+  name        String @db.NVarChar(200)
+  description String @db.NVarChar(2000)
+  ingredients String? @db.NVarChar(2000)
+  allergens   String? @db.NVarChar(1000)
+  cuisineType String @db.NVarChar(20)
+  price       Decimal @db.Decimal(18, 0)
+  imageUrl    String? @db.NVarChar(2048)
+  isAvailable Boolean @default(true)
+  isFeatured  Boolean @default(false)
+  isDemo      Boolean @default(false)
+  preparationMinutes Int?
+  version     Int @default(1)
+  createdAt   DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  updatedAt   DateTime @updatedAt @db.DateTime2
+  deletedAt   DateTime? @db.DateTime2
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  images      MenuItemImage[]
+  orderItems  OrderItem[]
+  reviews     Review[]
+  @@index([categoryId, isAvailable, price])
+  @@index([cuisineType, isAvailable, price])
+  @@map("MenuItems")
+}
+
+model MenuItemImage {
+  id         String @id @default(uuid()) @db.UniqueIdentifier
+  menuItemId String @db.UniqueIdentifier
+  url        String @db.NVarChar(2048)
+  altText    String? @db.NVarChar(300)
+  sortOrder  Int @default(0)
+  isPrimary  Boolean @default(false)
+  createdAt  DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@unique([menuItemId, sortOrder])
+  @@map("MenuItemImages")
+}
+
+model DiningArea {
+  id          String @id @default(uuid()) @db.UniqueIdentifier
+  code        String @unique @db.NVarChar(30)
+  name        String @db.NVarChar(150)
+  description String? @db.NVarChar(1000)
+  isActive    Boolean @default(true)
+  sortOrder   Int @default(0)
+  isDemo      Boolean @default(false)
+  version     Int @default(1)
+  createdAt   DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  updatedAt   DateTime @updatedAt @db.DateTime2
+  deletedAt   DateTime? @db.DateTime2
+  tables      RestaurantTable[]
+  reservations Reservation[]
+  closures    RestaurantClosure[]
+  @@index([isActive, sortOrder])
+  @@map("DiningAreas")
+}
+
+model RestaurantTable {
+  id           String @id @default(uuid()) @db.UniqueIdentifier
+  areaId       String @db.UniqueIdentifier
+  code         String @unique @db.NVarChar(30)
+  capacity     Int
+  minPartySize Int @default(1)
+  status       String @default("ACTIVE") @db.NVarChar(20)
+  isDemo       Boolean @default(false)
+  version      Int @default(1)
+  createdAt    DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  updatedAt    DateTime @updatedAt @db.DateTime2
+  deletedAt    DateTime? @db.DateTime2
+  area         DiningArea @relation(fields: [areaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  reservations ReservationTable[]
+  orders       Order[]
+  @@index([areaId, status, capacity])
+  @@map("RestaurantTables")
+}
+
+model RestaurantHour {
+  id            String @id @default(uuid()) @db.UniqueIdentifier
+  dayOfWeek     Int @unique
+  opensAtLocal  String @db.NVarChar(5)
+  closesAtLocal String @db.NVarChar(5)
+  closesNextDay Boolean @default(false)
+  isClosed      Boolean @default(false)
+  isDemo        Boolean @default(false)
+  createdAt     DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  updatedAt     DateTime @updatedAt @db.DateTime2
+  @@map("RestaurantHours")
+}
+
+model RestaurantClosure {
+  id        String @id @default(uuid()) @db.UniqueIdentifier
+  areaId    String? @db.UniqueIdentifier
+  startsAt  DateTime @db.DateTime2
+  endsAt    DateTime @db.DateTime2
+  reason    String @db.NVarChar(500)
+  createdAt DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  updatedAt DateTime @updatedAt @db.DateTime2
+  area      DiningArea? @relation(fields: [areaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([areaId, startsAt, endsAt])
+  @@map("RestaurantClosures")
+}
+
+model Reservation {
+  id           String @id @default(uuid()) @db.UniqueIdentifier
+  code         String @unique @db.NVarChar(40)
+  customerId   String? @db.UniqueIdentifier
+  createdById  String @db.UniqueIdentifier
+  areaId       String @db.UniqueIdentifier
+  source       String @default("WEB") @db.NVarChar(20)
+  startsAt     DateTime @db.DateTime2
+  endsAt       DateTime @db.DateTime2
+  occupiedFrom DateTime @db.DateTime2
+  occupiedUntil DateTime @db.DateTime2
+  bufferBeforeMinutes Int @default(0)
+  bufferAfterMinutes Int @default(0)
+  partySize    Int
+  status       String @default("PENDING") @db.NVarChar(20)
+  holdExpiresAt DateTime? @db.DateTime2
+  contactName  String @db.NVarChar(150)
+  contactPhone String @db.NVarChar(20)
+  note         String? @db.NVarChar(2000)
+  cancellationReason String? @db.NVarChar(500)
+  version      Int @default(1)
+  createdAt    DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  updatedAt    DateTime @updatedAt @db.DateTime2
+  customer     User? @relation("ReservationCustomer", fields: [customerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  createdBy    User @relation("ReservationCreator", fields: [createdById], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  area         DiningArea @relation(fields: [areaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  tables       ReservationTable[]
+  histories    ReservationStatusHistory[]
+  orders       Order[]
+  reviews      Review[]
+  @@index([customerId, createdAt])
+  @@index([createdById])
+  @@index([areaId, startsAt, status])
+  @@index([status, holdExpiresAt])
+  @@map("Reservations")
+}
+
+model ReservationTable {
+  reservationId String @db.UniqueIdentifier
+  tableId       String @db.UniqueIdentifier
+  occupiedFrom  DateTime @db.DateTime2
+  occupiedUntil DateTime @db.DateTime2
+  allocatedAt   DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  reservation   Reservation @relation(fields: [reservationId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  table         RestaurantTable @relation(fields: [tableId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@id([reservationId, tableId])
+  @@index([tableId, occupiedFrom, occupiedUntil])
+  @@map("ReservationTables")
+}
+
+model ReservationStatusHistory {
+  id            String @id @default(uuid()) @db.UniqueIdentifier
+  reservationId String @db.UniqueIdentifier
+  actorId       String? @db.UniqueIdentifier
+  fromStatus    String? @db.NVarChar(20)
+  toStatus      String @db.NVarChar(20)
+  reason        String? @db.NVarChar(500)
+  createdAt     DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  reservation   Reservation @relation(fields: [reservationId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  actor         User? @relation(fields: [actorId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([reservationId, createdAt])
+  @@index([actorId])
+  @@map("ReservationStatusHistories")
+}
+
+model Order {
+  id           String @id @default(uuid()) @db.UniqueIdentifier
+  code         String @unique @db.NVarChar(40)
+  customerId   String? @db.UniqueIdentifier
+  createdById  String @db.UniqueIdentifier
+  reservationId String? @db.UniqueIdentifier
+  tableId      String? @db.UniqueIdentifier
+  source       String @default("WEB") @db.NVarChar(20)
+  type         String @db.NVarChar(20)
+  status       String @default("PENDING") @db.NVarChar(25)
+  contactName  String @db.NVarChar(150)
+  contactPhone String @db.NVarChar(20)
+  deliveryAddress String? @db.NVarChar(1000)
+  deliveryNote String? @db.NVarChar(1000)
+  requestedReadyAt DateTime? @db.DateTime2
+  subtotal     Decimal @db.Decimal(18, 0)
+  discountAmount Decimal @default(0) @db.Decimal(18, 0)
+  taxAmount    Decimal @default(0) @db.Decimal(18, 0)
+  serviceFeeAmount Decimal @default(0) @db.Decimal(18, 0)
+  deliveryFeeAmount Decimal @default(0) @db.Decimal(18, 0)
+  totalAmount  Decimal @db.Decimal(18, 0)
+  currency     String @default("VND") @db.NVarChar(3)
+  taxBasisPoints Int @default(0)
+  serviceFeeBasisPoints Int @default(0)
+  version      Int @default(1)
+  createdAt    DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  updatedAt    DateTime @updatedAt @db.DateTime2
+  customer     User? @relation("OrderCustomer", fields: [customerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  createdBy    User @relation("OrderCreator", fields: [createdById], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  reservation  Reservation? @relation(fields: [reservationId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  table        RestaurantTable? @relation(fields: [tableId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  items        OrderItem[]
+  payments     Payment[]
+  histories    OrderStatusHistory[]
+  redemption   PromotionRedemption?
+  reviews      Review[]
+  @@index([customerId, createdAt])
+  @@index([createdById])
+  @@index([reservationId])
+  @@index([tableId])
+  @@index([status, createdAt])
+  @@map("Orders")
+}
+
+model OrderItem {
+  id           String @id @default(uuid()) @db.UniqueIdentifier
+  orderId      String @db.UniqueIdentifier
+  menuItemId   String @db.UniqueIdentifier
+  itemNameSnapshot String @db.NVarChar(200)
+  unitPrice    Decimal @db.Decimal(18, 0)
+  quantity     Int
+  lineSubtotal Decimal @db.Decimal(18, 0)
+  lineDiscount Decimal @default(0) @db.Decimal(18, 0)
+  lineTax      Decimal @default(0) @db.Decimal(18, 0)
+  lineTotal    Decimal @db.Decimal(18, 0)
+  note         String? @db.NVarChar(1000)
+  createdAt    DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  order        Order @relation(fields: [orderId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  menuItem     MenuItem @relation(fields: [menuItemId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  reviews      Review[]
+  @@index([orderId])
+  @@index([menuItemId, orderId])
+  @@map("OrderItems")
+}
+
+model OrderStatusHistory {
+  id         String @id @default(uuid()) @db.UniqueIdentifier
+  orderId    String @db.UniqueIdentifier
+  actorId    String? @db.UniqueIdentifier
+  fromStatus String? @db.NVarChar(25)
+  toStatus   String @db.NVarChar(25)
+  reason     String? @db.NVarChar(500)
+  createdAt  DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  order      Order @relation(fields: [orderId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  actor      User? @relation(fields: [actorId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([orderId, createdAt])
+  @@index([actorId])
+  @@map("OrderStatusHistories")
+}
+
+model Payment {
+  id            String @id @default(uuid()) @db.UniqueIdentifier
+  orderId       String @db.UniqueIdentifier
+  method        String @db.NVarChar(20)
+  status        String @default("PENDING") @db.NVarChar(20)
+  amount        Decimal @db.Decimal(18, 0)
+  currency      String @default("VND") @db.NVarChar(3)
+  merchantReference String @unique @db.NVarChar(100)
+  providerTransactionId String? @db.NVarChar(150)
+  providerRequestId String? @db.NVarChar(150)
+  paidAt        DateTime? @db.DateTime2
+  failureCode   String? @db.NVarChar(80)
+  version       Int @default(1)
+  createdAt     DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  updatedAt     DateTime @updatedAt @db.DateTime2
+  order         Order @relation(fields: [orderId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  events        PaymentEvent[]
+  evidence      ManualPaymentEvidence[]
+  refund        Refund?
+  @@index([orderId, createdAt])
+  @@index([status, paidAt])
+  @@map("Payments")
+}
+
+model PaymentEvent {
+  id               String @id @default(uuid()) @db.UniqueIdentifier
+  paymentId        String? @db.UniqueIdentifier
+  provider         String @db.NVarChar(20)
+  externalEventKey String @db.NVarChar(150)
+  payloadHash      String @db.NVarChar(128)
+  safePayload      String? @db.NVarChar(Max)
+  verificationStatus String @db.NVarChar(20)
+  receivedAt       DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  processedAt      DateTime? @db.DateTime2
+  resultCode       String? @db.NVarChar(80)
+  payment          Payment? @relation(fields: [paymentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@unique([provider, externalEventKey])
+  @@index([paymentId, receivedAt])
+  @@map("PaymentEvents")
+}
+
+model Promotion {
+  id                  String @id @default(uuid()) @db.UniqueIdentifier
+  code                String @unique @db.NVarChar(50)
+  name                String @db.NVarChar(150)
+  description         String? @db.NVarChar(1000)
+  discountType        String @db.NVarChar(10)
+  discountValue       Decimal @db.Decimal(18, 0)
+  maxDiscountAmount   Decimal? @db.Decimal(18, 0)
+  minimumOrderAmount  Decimal @default(0) @db.Decimal(18, 0)
+  startsAt            DateTime @db.DateTime2
+  endsAt              DateTime @db.DateTime2
+  totalUsageLimit     Int?
+  perCustomerLimit    Int?
+  reservedCount       Int @default(0)
+  redeemedCount       Int @default(0)
+  isActive            Boolean @default(true)
+  version             Int @default(1)
+  createdAt           DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  updatedAt           DateTime @updatedAt @db.DateTime2
+  deletedAt           DateTime? @db.DateTime2
+  categories          PromotionCategory[]
+  redemptions         PromotionRedemption[]
+  @@index([isActive, startsAt, endsAt])
+  @@map("Promotions")
+}
+
+model PromotionCategory {
+  promotionId String @db.UniqueIdentifier
+  categoryId  String @db.UniqueIdentifier
+  promotion   Promotion @relation(fields: [promotionId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@id([promotionId, categoryId])
+  @@index([categoryId])
+  @@map("PromotionCategories")
+}
+
+model PromotionRedemption {
+  id               String @id @default(uuid()) @db.UniqueIdentifier
+  promotionId      String @db.UniqueIdentifier
+  customerId       String @db.UniqueIdentifier
+  orderId          String @unique @db.UniqueIdentifier
+  state            String @default("RESERVED") @db.NVarChar(15)
+  discountSnapshot Decimal @db.Decimal(18, 0)
+  reservedAt       DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  expiresAt        DateTime? @db.DateTime2
+  redeemedAt       DateTime? @db.DateTime2
+  releasedAt       DateTime? @db.DateTime2
+  promotion        Promotion @relation(fields: [promotionId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  customer         User @relation(fields: [customerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  order            Order @relation(fields: [orderId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([promotionId, customerId, state])
+  @@index([customerId])
+  @@index([state, expiresAt])
+  @@map("PromotionRedemptions")
+}
+
+model Review {
+  id               String @id @default(uuid()) @db.UniqueIdentifier
+  customerId       String @db.UniqueIdentifier
+  orderId          String? @db.UniqueIdentifier
+  reservationId    String? @db.UniqueIdentifier
+  orderItemId      String? @db.UniqueIdentifier
+  menuItemId       String? @db.UniqueIdentifier
+  reviewType       String @db.NVarChar(10)
+  rating           Int
+  comment          String @db.NVarChar(2000)
+  moderationStatus String @default("PENDING") @db.NVarChar(15)
+  moderationReason String? @db.NVarChar(500)
+  version          Int @default(1)
+  createdAt        DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  updatedAt        DateTime @updatedAt @db.DateTime2
+  customer         User @relation(fields: [customerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  order            Order? @relation(fields: [orderId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  reservation      Reservation? @relation(fields: [reservationId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  orderItem        OrderItem? @relation(fields: [orderItemId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  menuItem         MenuItem? @relation(fields: [menuItemId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([customerId, createdAt])
+  @@index([orderId])
+  @@index([reservationId])
+  @@index([orderItemId])
+  @@index([menuItemId, moderationStatus])
+  @@map("Reviews")
+}
+
+model Notification {
+  id        String @id @default(uuid()) @db.UniqueIdentifier
+  userId    String @db.UniqueIdentifier
+  type      String @db.NVarChar(20)
+  title     String @db.NVarChar(200)
+  message   String @db.NVarChar(2000)
+  link      String? @db.NVarChar(500)
+  readAt    DateTime? @db.DateTime2
+  createdAt DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  user      User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([userId, readAt, createdAt])
+  @@map("Notifications")
+}
+
+model AuditLog {
+  id            String @id @default(uuid()) @db.UniqueIdentifier
+  actorId       String? @db.UniqueIdentifier
+  action        String @db.NVarChar(100)
+  entityType    String @db.NVarChar(80)
+  entityId      String @db.NVarChar(100)
+  beforeJson    String? @db.NVarChar(Max)
+  afterJson     String? @db.NVarChar(Max)
+  reason        String? @db.NVarChar(1000)
+  correlationId String @db.NVarChar(100)
+  createdAt     DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  actor         User? @relation(fields: [actorId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([entityType, entityId, createdAt])
+  @@index([actorId, createdAt])
+  @@map("AuditLogs")
+}
+
+model RestaurantSetting {
+  key         String @id @db.NVarChar(100)
+  value       String @db.NVarChar(Max)
+  isDemo      Boolean @default(false)
+  updatedById String? @db.UniqueIdentifier
+  createdAt   DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  updatedAt   DateTime @updatedAt @db.DateTime2
+  updatedBy   User? @relation(fields: [updatedById], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([updatedById])
+  @@map("RestaurantSettings")
+}
+
+model UploadAsset {
+  id           String @id @default(uuid()) @db.UniqueIdentifier
+  uploadedById String @db.UniqueIdentifier
+  storageKey   String @unique @db.NVarChar(200)
+  publicPath   String? @db.NVarChar(2048)
+  mimeType     String @db.NVarChar(100)
+  byteSize     Int
+  width        Int?
+  height       Int?
+  status       String @default("QUARANTINED") @db.NVarChar(15)
+  isPrivate    Boolean @default(true)
+  createdAt    DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  uploadedBy   User @relation(fields: [uploadedById], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  paymentEvidence ManualPaymentEvidence[]
+  @@index([uploadedById, createdAt])
+  @@map("UploadAssets")
+}
+
+model ManualPaymentEvidence {
+  id                String @id @default(uuid()) @db.UniqueIdentifier
+  paymentId         String @db.UniqueIdentifier
+  confirmedById     String @db.UniqueIdentifier
+  evidenceAssetId   String? @db.UniqueIdentifier
+  bankReference     String? @db.NVarChar(150)
+  terminalReference String? @db.NVarChar(150)
+  note              String @db.NVarChar(1000)
+  confirmedAt       DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  payment           Payment @relation(fields: [paymentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  confirmedBy       User @relation(fields: [confirmedById], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  evidenceAsset     UploadAsset? @relation(fields: [evidenceAssetId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([paymentId])
+  @@index([confirmedById])
+  @@index([evidenceAssetId])
+  @@map("ManualPaymentEvidence")
+}
+
+model Refund {
+  id                String @id @default(uuid()) @db.UniqueIdentifier
+  paymentId         String @unique @db.UniqueIdentifier
+  requestedById     String @db.UniqueIdentifier
+  verifiedById      String? @db.UniqueIdentifier
+  reason            String @db.NVarChar(1000)
+  amount            Decimal @db.Decimal(18, 0)
+  status            String @default("REQUESTED") @db.NVarChar(15)
+  providerReference String? @db.NVarChar(150)
+  idempotencyKey    String @unique @db.NVarChar(100)
+  verifiedAt        DateTime? @db.DateTime2
+  createdAt         DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  updatedAt         DateTime @updatedAt @db.DateTime2
+  payment           Payment @relation(fields: [paymentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  requestedBy       User @relation("RefundRequester", fields: [requestedById], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  verifiedBy        User? @relation("RefundVerifier", fields: [verifiedById], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([requestedById])
+  @@index([verifiedById])
+  @@index([status, createdAt])
+  @@map("Refunds")
+}
+
+model IdempotencyRecord {
+  id             String @id @default(uuid()) @db.UniqueIdentifier
+  actorId        String? @db.UniqueIdentifier
+  actorKey       String @db.NVarChar(100)
+  scope          String @db.NVarChar(100)
+  key            String @db.NVarChar(100)
+  requestHash    String @db.NVarChar(128)
+  status         String @db.NVarChar(15)
+  responseStatus Int?
+  responseBody   String? @db.NVarChar(Max)
+  expiresAt      DateTime @db.DateTime2
+  createdAt      DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  updatedAt      DateTime @updatedAt @db.DateTime2
+  actor          User? @relation(fields: [actorId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@unique([scope, actorKey, key])
+  @@index([actorId])
+  @@index([expiresAt])
+  @@map("IdempotencyRecords")
+}
+
+model OutboxEvent {
+  id              String @id @default(uuid()) @db.UniqueIdentifier
+  aggregateType   String @db.NVarChar(80)
+  aggregateId     String @db.NVarChar(100)
+  eventType       String @db.NVarChar(100)
+  payload         String? @db.NVarChar(Max)
+  encryptedPayload Bytes? @db.VarBinary(Max)
+  encryptionKeyId String? @db.NVarChar(80)
+  nonce           Bytes? @db.VarBinary(32)
+  authTag         Bytes? @db.VarBinary(32)
+  payloadExpiresAt DateTime? @db.DateTime2
+  attempts        Int @default(0)
+  availableAt     DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  leasedUntil     DateTime? @db.DateTime2
+  dispatchedAt    DateTime? @db.DateTime2
+  lastErrorCode   String? @db.NVarChar(80)
+  createdAt       DateTime @default(dbgenerated("SYSUTCDATETIME()")) @db.DateTime2
+  @@index([dispatchedAt, availableAt])
+  @@index([aggregateType, aggregateId])
+  @@map("OutboxEvents")
+}

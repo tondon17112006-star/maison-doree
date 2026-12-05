@@ -1,0 +1,21 @@
+import { describe,it,expect } from 'vitest';
+import { allocate,allowedTransition,createSchema,dayLocks,interval,readPolicy,validateSlot, type Policy } from './reservation.rules.js';
+const p:Policy={durationMinutes:120,bufferBeforeMinutes:0,bufferAfterMinutes:15,pendingMinutes:15,minAdvanceMinutes:60,maxAdvanceDays:30,changeCutoffMinutes:120,maxPartySize:20,idempotencyHours:48};
+const hours=Array.from({length:7},(_,dayOfWeek)=>({dayOfWeek,opensAtLocal:'11:00',closesAtLocal:'22:00',closesNextDay:false,isClosed:false}));
+const start=new Date('2026-12-01T19:00:00+07:00'),now=new Date('2026-11-30T10:00:00+07:00');
+describe('reservation rules',()=>{
+  it('snapshots UTC duration and buffers',()=>{const w=interval(start,p);expect(w.endsAt.toISOString()).toBe('2026-12-01T14:00:00.000Z');expect(+w.occupiedUntil-+w.endsAt).toBe(900000);});
+  it('locks both Vietnamese dates when buffer crosses midnight',()=>expect(dayLocks('a',new Date('2026-12-01T23:30:00+07:00'),new Date('2026-12-02T00:15:00+07:00'))).toEqual(['reservation:area:a:day:2026-12-01','reservation:area:a:day:2026-12-02']));
+  it('does not lock next day at an exclusive midnight boundary',()=>expect(dayLocks('a',start,new Date('2026-12-02T00:00:00+07:00'))).toHaveLength(1));
+  it('accepts service ending at closing',()=>expect(()=>validateSlot(new Date('2026-12-01T20:00:00+07:00'),new Date('2026-12-01T22:00:00+07:00'),2,p,now,hours)).not.toThrow());
+  it('rejects service ending after closing',()=>expect(()=>validateSlot(start,new Date('2026-12-01T22:01:00+07:00'),2,p,now,hours)).toThrow());
+  it('rejects short lead, past and oversized parties',()=>{for(const [s,n] of [[now,2],[start,21]] as const)expect(()=>validateSlot(s,new Date(+s+7200000),n,p,now,hours)).toThrow();});
+  it('accepts an overnight opening from the prior day',()=>expect(()=>validateSlot(new Date('2026-12-02T00:00:00+07:00'),new Date('2026-12-02T01:00:00+07:00'),2,p,now,hours.map(h=>({...h,opensAtLocal:'18:00',closesAtLocal:'02:00',closesNextDay:true})))).not.toThrow());
+  it('rejects closed days',()=>expect(()=>validateSlot(start,new Date(+start+7200000),2,p,now,hours.map(h=>({...h,isClosed:true})))).toThrow());
+  it('normalizes VN phone and rejects client privilege fields',()=>{const data={startsAt:'2026-12-01T19:00:00+07:00',partySize:2,areaId:'4f12d2f7-2111-4411-8311-151d4ad0e810',contactName:'Khách',contactPhone:'0901234567'};expect(createSchema.parse(data).contactPhone).toBe('+84901234567');for(const extra of [{userId:'x'},{role:'ADMIN'},{tableId:'x'},{status:'CONFIRMED'},{durationMinutes:1}])expect(createSchema.safeParse({...data,...extra}).success).toBe(false);});
+  it('rejects timezone-less times and markup',()=>{expect(createSchema.safeParse({startsAt:'2026-12-01T19:00',partySize:2}).success).toBe(false);});
+  it('allocates best single fitting table',()=>{const tables=[{id:'a',capacity:8,minPartySize:1},{id:'b',capacity:4,minPartySize:1}];expect(allocate(tables,3).map(t=>t.id)).toEqual(['b']);});
+  it('combines real tables and respects sum of minimum party sizes',()=>{const t=[{id:'a',capacity:4,minPartySize:3},{id:'b',capacity:4,minPartySize:3}];expect(allocate(t,6)).toHaveLength(2);expect(allocate(t,5)).toHaveLength(0);expect(allocate(t,9)).toHaveLength(0);});
+  it('blocks missing or demo production policies',()=>{const rows=Object.entries(p).map(([key,value])=>({key:`booking.${key}`,value:JSON.stringify({value}),isDemo:true}));expect(readPolicy(rows)).toEqual(p);expect(()=>readPolicy(rows,true)).toThrow();expect(()=>readPolicy(rows.slice(1))).toThrow();});
+  it('rejects backwards/terminal transitions',()=>{expect(allowedTransition('PENDING','CONFIRMED')).toBe(true);for(const [a,b] of [['CONFIRMED','PENDING'],['CANCELLED','SEATED'],['COMPLETED','PENDING'],['PENDING','SEATED']])expect(allowedTransition(a!,b!)).toBe(false);});
+});

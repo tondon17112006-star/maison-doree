@@ -1,0 +1,24 @@
+import { z } from 'zod';
+import { apiClient } from './api';
+import { authenticatedApi } from './session';
+import { orderRequest } from './orders';
+
+export const reviewStatuses = ['PENDING', 'PUBLISHED', 'REJECTED', 'HIDDEN'] as const;
+export const reviewLabels = { PENDING: 'Chờ duyệt', PUBLISHED: 'Đã duyệt', REJECTED: 'Từ chối', HIDDEN: 'Đã ẩn' };
+export const reviewInput = z.object({ rating: z.number().int().min(1, 'Chọn từ 1 đến 5 sao.').max(5), comment: z.string().trim().min(5, 'Nhận xét cần ít nhất 5 ký tự.').max(2000, 'Nhận xét tối đa 2000 ký tự.').refine(v => !/[<>]/u.test(v) && [...v].every(c => !/\p{Cc}/u.test(c) || ['\n', '\r', '\t'].includes(c)), 'Chỉ nhập văn bản, không HTML.') });
+const ownReview = z.object({ id: z.uuid(), orderId: z.uuid().nullable(), orderItemId: z.uuid().nullable(), menuItemId: z.uuid().nullable(), reviewType: z.enum(['DISH', 'SERVICE']), rating: z.number(), comment: z.string(), moderationStatus: z.enum(reviewStatuses), moderationReason: z.string().nullable(), version: z.number(), createdAt: z.string(), updatedAt: z.string(), editableUntil: z.string(), canEdit: z.boolean() });
+const listedReview = ownReview.extend({ orderCode: z.string(), targetName: z.string(), customer: z.object({ fullName: z.string(), email: z.string().nullable() }).optional() });
+export type OwnReview = z.infer<typeof ownReview>;
+export type ListedReview = z.infer<typeof listedReview>;
+const target = z.object({ reviewType: z.enum(['DISH', 'SERVICE']), orderItemId: z.uuid().nullable(), menuItemId: z.uuid().nullable(), label: z.string(), review: ownReview.nullable() });
+export type ReviewTarget = z.infer<typeof target>;
+const orderReviews = z.object({ order: z.object({ id: z.uuid(), code: z.string(), status: z.string() }), eligible: z.boolean(), editWindowHours: z.number(), targets: z.array(target) });
+export const getOrderReviews = async (id: string) => orderReviews.parse((await authenticatedApi.get(`/orders/${id}/reviews`)).data.data);
+export const createReview = async (orderId: string, input: { reviewType: 'DISH' | 'SERVICE'; orderItemId?: string; rating: number; comment: string }) => ownReview.parse((await orderRequest(`/orders/${orderId}/reviews`, input)).data.data);
+export const editReview = async (id: string, input: { version: number; rating: number; comment: string }) => ownReview.parse((await orderRequest(`/reviews/${id}`, input, {}, 'PATCH')).data.data);
+const list = z.object({ data: z.array(listedReview), total: z.number(), page: z.number(), pageSize: z.number() });
+export type ReviewFilter = { page: number; moderationStatus?: string; reviewType?: string; rating?: number };
+export const getPrivateReviews = async (filter: ReviewFilter, admin: boolean) => list.parse((await authenticatedApi.get(admin ? '/admin/reviews' : '/me/reviews', { params: { ...filter, pageSize: 10 } })).data);
+export const moderateReview = async (id: string, input: { version: number; moderationStatus: 'PUBLISHED' | 'REJECTED' | 'HIDDEN'; reason?: string }) => ownReview.parse((await orderRequest(`/admin/reviews/${id}/moderation`, input, {}, 'PATCH')).data.data);
+const publicReviews = z.object({ data: z.array(z.object({ id: z.uuid(), rating: z.number(), comment: z.string(), createdAt: z.string(), reviewerName: z.string() })), total: z.number(), averageRating: z.number().nullable(), page: z.number(), pageSize: z.number() });
+export const getPublishedReviews = async (slug: string | undefined, page: number) => publicReviews.parse((await apiClient.get(slug ? `/menu-items/${encodeURIComponent(slug)}/reviews` : '/reviews/service', { params: { page, pageSize: 5 } })).data);

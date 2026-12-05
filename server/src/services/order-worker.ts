@@ -1,0 +1,2 @@
+import { createOrderService } from '../modules/orders/order.service.js';
+export function startOrderWorker():()=>Promise<void>{let stopped=false,flight:Promise<void>|undefined;const service=createOrderService();const tick=()=>{if(stopped||flight)return;flight=service.expire().then(()=>{}).catch(()=>{process.stderr.write('ORDER_EXPIRY_RETRY: next batch will retry.\n');}).finally(()=>{flight=undefined;});};const timer=setInterval(tick,15000);timer.unref();tick();return async()=>{stopped=true;clearInterval(timer);await flight;};}
