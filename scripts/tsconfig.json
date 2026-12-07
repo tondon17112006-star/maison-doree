@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["*.ts", "../prisma.config.ts", "../database/*.ts"]
+  "include": ["*.ts", "../prisma.config.ts", "../prisma.cloud.config.ts", "../database/*.ts"]
 }

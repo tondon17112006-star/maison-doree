@@ -2,7 +2,7 @@ import type { Request, RequestHandler, Response } from 'express';
 import { env } from '../../config/env.js';
 import { AppError } from '../../middlewares/error-handler.js';
 import { constantTimeHashEqual } from '../auth/auth.crypto.js';
-import { sessionSettings } from './session.config.js';
+import { sessionCookiePolicy, sessionSettings } from './session.config.js';
 import { createCsrf, tokenDigest, unauthorized, validCsrf } from './session.crypto.js';
 import type { SessionService } from './session.service.js';
 import type { RoleCode, SessionActor, SessionContext, SessionResult } from './session.types.js';
@@ -17,7 +17,7 @@ export function readCookie(request: Request, name: string): string {
   return value.length <= 1024 && /^[A-Za-z0-9_.-]*$/.test(value) ? value : '';
 }
 function cookieOptions(name: string) {
-  return { httpOnly: true, secure: sessionSettings().secure, sameSite: 'lax' as const, path: name === CSRF_COOKIE ? '/api/v1' : '/api/v1/auth' };
+  return { httpOnly: true, secure: sessionSettings().secure, sameSite: name === OAUTH_COOKIE ? 'lax' as const : sessionCookiePolicy().sameSite, path: name === CSRF_COOKIE ? '/api/v1' : '/api/v1/auth' };
 }
 export function setBrowserCookie(response: Response, name: string, value: string, maxAge: number) { response.cookie(name, value, { ...cookieOptions(name), maxAge }); }
 export function clearBrowserCookie(response: Response, name: string) { response.clearCookie(name, cookieOptions(name)); }

@@ -58,6 +58,7 @@ export function createApp(options: AppOptions = {}) {
   const app = express();
   const allowedOrigin = options.webOrigin ?? env.WEB_ORIGIN;
   app.disable('x-powered-by');
+  app.set('trust proxy', env.TRUST_PROXY_HOPS || false);
   app.use(requestContext);
   app.use(requestLogger(options.logging ?? env.NODE_ENV !== 'test'));
   app.use(helmet());

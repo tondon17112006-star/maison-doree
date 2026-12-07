@@ -27,6 +27,7 @@ export const environmentSchema = z.object({
   DB_TRUST_SERVER_CERTIFICATE: booleanString('true'),
   AUTH_OUTBOX_WORKER_ENABLED: booleanString('false'),
   AUTH_OUTBOX_POLL_MS: z.coerce.number().int().min(1000).max(60000).default(15000),
+  TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(0),
 }).superRefine((config, context) => {
   if (config.NODE_ENV === 'production' && !config.DB_ENCRYPT) {
     context.addIssue({ code: 'custom', path: ['DB_ENCRYPT'], message: 'Production requires encrypted SQL connections.' });
@@ -39,7 +40,10 @@ export const environmentSchema = z.object({
 export type Environment = z.infer<typeof environmentSchema>;
 
 export function parseEnvironment(source: Record<string, string | undefined>): Environment {
-  const result = environmentSchema.safeParse(source);
+  const result = environmentSchema.safeParse({ ...source,
+    API_PORT: source.PORT ?? source.API_PORT,
+    API_HOST: source.NODE_ENV === 'production' ? '0.0.0.0' : source.API_HOST,
+  });
   if (!result.success) {
     const fields = [...new Set(result.error.issues.map((issue) => issue.path.join('.')))];
     // Only field names are safe to expose; Zod issue/input dumps can contain secrets.

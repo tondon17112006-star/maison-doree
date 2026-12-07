@@ -1,0 +1,66 @@
+# Prepared configuration only. Do not create/deploy until docs/RENDER_DEPLOYMENT.md blockers are resolved.
+services:
+  - type: web
+    name: maison-doree-api
+    runtime: node
+    plan: free
+    branch: main
+    autoDeployTrigger: off
+    buildCommand: npm ci --include=dev && npm run build:render
+    startCommand: npm run start:render
+    healthCheckPath: /api/v1/health/ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 26.6.0
+      - key: API_HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: DB_ENCRYPT
+        value: "true"
+      - key: DB_TRUST_SERVER_CERTIFICATE
+        value: "false"
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: SESSION_COOKIE_SAME_SITE
+        value: none
+      - key: REALTIME_ENABLED
+        value: "true"
+      - key: AUTH_OUTBOX_WORKER_ENABLED
+        value: "true"
+      - key: OUTBOX_KEY_ID
+        value: production-v1
+      - key: WEB_ORIGIN
+        sync: false
+      - key: DB_SERVER
+        value: sql8010.site4now.net
+      - key: DB_PORT
+        value: "1433"
+      - key: DB_NAME
+        value: db_ad1e64_maisondoreedb
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: REFRESH_TOKEN_HMAC_SECRET
+        sync: false
+      - key: AUTH_OTP_HMAC_KEY
+        sync: false
+      - key: AUTH_VERIFICATION_TOKEN_KEY
+        sync: false
+      - key: OUTBOX_ENCRYPTION_KEY
+        sync: false
+      - key: MAIL_ENABLED
+        value: "false"
+      - key: GOOGLE_ENABLED
+        value: "false"
+      - key: SMS_ENABLED
+        value: "false"
+      - key: VNPAY_ENABLED
+        value: "false"
+      - key: MOMO_ENABLED
+        value: "false"

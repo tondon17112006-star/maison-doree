@@ -1,6 +1,11 @@
 import { AppError } from '../../middlewares/error-handler.js';
 
 export type SessionSource = Record<string, string | undefined>;
+export function sessionCookiePolicy(source: SessionSource = process.env) {
+  const sameSite = source.SESSION_COOKIE_SAME_SITE || 'lax';
+  if (!['lax','none'].includes(sameSite) || (sameSite === 'none' && source.SESSION_COOKIE_SECURE !== 'true')) throw new AppError(503,'SESSION_NOT_CONFIGURED','Cookie liên miền cần SameSite=None và Secure=true.');
+  return {sameSite:sameSite as 'lax'|'none'};
+}
 export function sessionSettings(source: SessionSource = process.env) {
   function key(name: string) {
     const value = source[name] ?? '';
@@ -21,6 +26,7 @@ export function sessionSettings(source: SessionSource = process.env) {
   if (!['true', 'false', undefined, ''].includes(source.SESSION_COOKIE_SECURE) || (source.NODE_ENV === 'production' && !secure)) {
     throw new AppError(503, 'SESSION_NOT_CONFIGURED', 'Production yêu cầu SESSION_COOKIE_SECURE=true.');
   }
+  sessionCookiePolicy(source);
   return {
     jwtKey, refreshKey, secure,
     accessTtl: integer('JWT_ACCESS_TTL_SECONDS', 900, 60, 900),

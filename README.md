@@ -59,6 +59,8 @@ Hai smoke check xác minh HTTP và mã dịch vụ Axios thật; không thay cho
 - [Kết quả kiểm tra thực tế](docs/TEST_REPORT.md)
 - [Thiết lập Windows và dịch vụ ngoài](docs/SETUP_WINDOWS.md)
 - [Thiết lập registration/OTP, SMTP và Twilio trên Windows](docs/AUTH_SETUP_WINDOWS.md)
+- [SQL Server Cloud: migrations và seed demo an toàn](docs/CLOUD_SQLSERVER_DEPLOYMENT.md)
+- [Chuẩn bị Render Free: commands, env và blockers trước deploy](docs/RENDER_DEPLOYMENT.md)
 
 ## Bằng chứng PROMPT 00
 
