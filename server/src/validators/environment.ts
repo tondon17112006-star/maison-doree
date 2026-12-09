@@ -12,7 +12,7 @@ export const environmentSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   API_HOST: z.string().trim().min(1).default('127.0.0.1'),
   API_PORT: z.coerce.number().int().min(1).max(65535).default(3000),
-  WEB_ORIGIN: z.url().refine((value) => new URL(value).origin === value, {
+  WEB_ORIGIN: z.url().refine((value) => URL.canParse(value) && new URL(value).origin === value, {
     message: 'WEB_ORIGIN must be an origin without a path or trailing slash.',
   }).default('http://localhost:5173'),
   DATABASE_URL: optionalString.refine((value) => !value || value.startsWith('sqlserver://'), {
@@ -29,6 +29,12 @@ export const environmentSchema = z.object({
   AUTH_OUTBOX_POLL_MS: z.coerce.number().int().min(1000).max(60000).default(15000),
   TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(0),
 }).superRefine((config, context) => {
+  if (config.NODE_ENV === 'production') {
+    const origin = URL.canParse(config.WEB_ORIGIN) ? new URL(config.WEB_ORIGIN) : null;
+    if (!origin || origin.protocol !== 'https:' || origin.hostname === 'localhost' || origin.hostname.endsWith('.localhost') || origin.hostname === '0.0.0.0' || /^127\./.test(origin.hostname) || origin.hostname === '[::1]') {
+      context.addIssue({ code: 'custom', path: ['WEB_ORIGIN'], message: 'Production requires an explicit public HTTPS frontend origin.' });
+    }
+  }
   if (config.NODE_ENV === 'production' && !config.DB_ENCRYPT) {
     context.addIssue({ code: 'custom', path: ['DB_ENCRYPT'], message: 'Production requires encrypted SQL connections.' });
   }

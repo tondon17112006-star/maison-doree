@@ -1,5 +1,6 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { env } from '../../config/env.js';
+import { requiresLivePolicies } from '../../deployment/staging.js';
 import { getPrismaClient } from '../../config/prisma.js';
 import { Prisma, type Reservation } from '../../generated/prisma/client.js';
 import { AppError } from '../../middlewares/error-handler.js';
@@ -24,7 +25,7 @@ export function createReservationService(options: { db?:AuthDatabase; now?:()=>D
   // All supported writers acquire the coordinator BEFORE reading, then stable area/day locks.
   // This deliberately serializes a small restaurant's allocations across API/worker processes.
   const run = <T>(work:(tx:Tx)=>Promise<T>) => authTransaction(database(), async tx => { await acquireAuthLocks(tx,['reservation:write']); return work(tx); });
-  const policy = async (tx:Tx) => readPolicy(await tx.restaurantSetting.findMany({where:{key:{startsWith:'booking.'}}}),env.NODE_ENV==='production');
+  const policy = async (tx:Tx) => readPolicy(await tx.restaurantSetting.findMany({where:{key:{startsWith:'booking.'}}}),requiresLivePolicies({ ...process.env, NODE_ENV: env.NODE_ENV }));
   async function identity(tx:Tx, actor:SessionActor, staff = false) {
     const user = await tx.user.findUnique({where:{id:actor.user.id}});
     if (!user || user.deletedAt || user.status !== 'ACTIVE' || (!user.emailVerifiedAt && !user.phoneVerifiedAt)) throw new AppError(403,'VERIFICATION_REQUIRED','Vui lòng xác minh tài khoản trước khi đặt bàn.');

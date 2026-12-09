@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { assertRegistrationEnabled } from '../../deployment/staging.js';
 import { compare, hash } from 'bcryptjs';
 import { getPrismaClient } from '../../config/prisma.js';
 import { env } from '../../config/env.js';
@@ -94,6 +95,7 @@ export function createAuthService(options: AuthServiceOptions = {}): AuthService
 
   return {
     async register(raw, context) {
+      assertRegistrationEnabled();
       const input = registrationSchema.parse(raw);
       const config = settings();
       const channel = input.email ? 'EMAIL' : 'SMS';

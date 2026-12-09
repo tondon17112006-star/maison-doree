@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { accountAllowedInEnvironment } from '../../deployment/staging.js';
 import { env } from '../../config/env.js';
 import { getPrismaClient } from '../../config/prisma.js';
 import type { Prisma, PrismaClient, Review } from '../../generated/prisma/client.js';
@@ -22,8 +23,8 @@ export function createReviewService(options: Options = {}) {
   const deadline = (r: Review) => new Date(r.createdAt.getTime() + hours * 3600000);
   const ownDto = (r: Review) => ({ id: r.id, orderId: r.orderId, orderItemId: r.orderItemId, menuItemId: r.menuItemId, reviewType: r.reviewType, rating: r.rating, comment: r.comment, moderationStatus: r.moderationStatus, moderationReason: r.moderationReason, version: r.version, createdAt: r.createdAt.toISOString(), updatedAt: r.updatedAt.toISOString(), editableUntil: deadline(r).toISOString(), canEdit: now() < deadline(r) });
   async function identity(tx: Prisma.TransactionClient, actor: SessionActor, role: 'CUSTOMER' | 'ADMIN') {
-    const user = await tx.user.findUnique({ where: { id: actor.user.id }, select: { roleCode: true, status: true, deletedAt: true, emailVerifiedAt: true, phoneVerifiedAt: true, isDemo: true } });
-    if (!user || user.deletedAt || user.status !== 'ACTIVE' || (!user.emailVerifiedAt && !user.phoneVerifiedAt) || (env.NODE_ENV === 'production' && user.isDemo)) throw new AppError(401, 'REVIEW_AUTH_REQUIRED', 'Cần tài khoản đang hoạt động và đã xác minh.');
+    const user = await tx.user.findUnique({ where: { id: actor.user.id }, select: { id: true, roleCode: true, status: true, deletedAt: true, emailVerifiedAt: true, phoneVerifiedAt: true, isDemo: true } });
+    if (!user || user.deletedAt || user.status !== 'ACTIVE' || (!user.emailVerifiedAt && !user.phoneVerifiedAt) || !accountAllowedInEnvironment(user, { ...process.env, NODE_ENV: env.NODE_ENV })) throw new AppError(401, 'REVIEW_AUTH_REQUIRED', 'Cần tài khoản đang hoạt động và đã xác minh.');
     if (user.roleCode !== role) throw new AppError(403, 'ROLE_FORBIDDEN', 'Bạn không có quyền thực hiện thao tác đánh giá này.');
   }
   async function ownerOrder(tx: Prisma.TransactionClient, id: string, actor: SessionActor) {

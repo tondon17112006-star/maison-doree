@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { env } from '../../config/env.js';
+import { accountAllowedInEnvironment } from '../../deployment/staging.js';
 import { getPrismaClient } from '../../config/prisma.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { AppError } from '../../middlewares/error-handler.js';
@@ -18,7 +19,7 @@ const liveWhere = (now: Date): Prisma.ReservationWhereInput => ({ status: { in: 
 const openOrder: Prisma.OrderWhereInput = { status: { notIn: ['COMPLETED', 'CANCELLED'] } };
 async function identity(tx: Tx, actor: SessionActor, write: boolean) {
   const u = await tx.user.findUnique({ where: { id: actor.user.id } });
-  if (!u || u.deletedAt || u.status !== 'ACTIVE' || (!u.emailVerifiedAt && !u.phoneVerifiedAt) || (env.NODE_ENV === 'production' && u.isDemo)) throw new AppError(401, 'UNAUTHORIZED', 'Phiên tài khoản không còn hợp lệ.');
+  if (!u || u.deletedAt || u.status !== 'ACTIVE' || (!u.emailVerifiedAt && !u.phoneVerifiedAt) || !accountAllowedInEnvironment(u, { ...process.env, NODE_ENV: env.NODE_ENV })) throw new AppError(401, 'UNAUTHORIZED', 'Phiên tài khoản không còn hợp lệ.');
   if (!(write ? ['ADMIN'] : ['ADMIN', 'STAFF']).includes(u.roleCode)) throw new AppError(403, 'ROLE_FORBIDDEN', 'Bạn không có quyền quản lý cấu hình nhà hàng.');
 }
 async function read(tx: Tx) {

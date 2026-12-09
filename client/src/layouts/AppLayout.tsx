@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { RealtimePanel } from '../components/RealtimePanel';
+import { STAGING_DEMO } from '../config/staging-demo';
 
 export function AppLayout() {
   const { pathname, hash } = useLocation();
@@ -25,6 +26,7 @@ export function AppLayout() {
     <div className="site-shell">
       <a className="skip-link" href="#noi-dung">Chuyển đến nội dung chính</a>
       <Header />
+      {STAGING_DEMO && <aside className="container auth-notice" aria-label="Thông tin bản demo"><strong>Bản trình diễn Maison Dorée.</strong> Dùng tài khoản đã chuẩn bị; tạm ngừng đăng ký, gửi mã và quên mật khẩu. Các đơn hàng/CASH trong bản demo không phải giao dịch thu tiền thực tế.</aside>}
       <RealtimePanel />
       <main id="noi-dung" tabIndex={-1}><Outlet /></main>
       <Footer />

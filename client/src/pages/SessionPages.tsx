@@ -11,6 +11,7 @@ import { clearLoginReturnTo, loginReturnTo, readLoginReturnTo, rememberLoginRetu
 import { normalizeVietnamesePhone, registrationFormSchema } from '../services/registration-validation';
 import { CustomerNavigation } from '../components/CustomerNavigation';
 import '../styles/auth.css';
+import { STAGING_DEMO } from '../config/staging-demo';
 
 const loginForm = z.object({ identifier: z.string().trim().min(1, 'Nhập email hoặc số điện thoại.').max(320).transform(value => value.includes('@') ? value.toLowerCase() : normalizeVietnamesePhone(value)).refine(value => z.email().safeParse(value).success || /^\+84[35789]\d{8}$/.test(value), 'Nhập email hoặc số di động Việt Nam hợp lệ.'), password: z.string().min(1, 'Nhập mật khẩu.').refine(value => new TextEncoder().encode(value).length <= 72 && !value.includes('\0'), 'Mật khẩu chưa hợp lệ.') });
 const newPasswordForm = z.object({ password: registrationFormSchema.shape.password, confirmPassword: z.string().min(1, 'Nhập lại mật khẩu.') }).refine(value => value.password === value.confirmPassword, { path: ['confirmPassword'], message: 'Mật khẩu xác nhận chưa khớp.' });
@@ -52,7 +53,7 @@ export function LoginPage() {
     <div className="auth-field"><label htmlFor="login-identifier">Email hoặc số điện thoại</label><input id="login-identifier" autoComplete="username" {...register('identifier')} disabled={isSubmitting || googleBusy} aria-invalid={Boolean(errors.identifier)} aria-describedby={errors.identifier ? 'login-identifier-error' : undefined} />{errors.identifier && <p id="login-identifier-error" className="auth-field-error">{errors.identifier.message}</p>}</div>
     <PasswordField id="login-password" label="Mật khẩu" error={errors.password?.message}>{type => <input id="login-password" type={type} autoComplete="current-password" {...register('password')} disabled={isSubmitting || googleBusy} aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? 'login-password-error' : undefined} />}</PasswordField>
     <button className="button button-dark auth-submit" disabled={isSubmitting || googleBusy}>{isSubmitting ? 'Đang đăng nhập…' : 'Đăng nhập'}</button></form>
-    <button type="button" className="button session-secondary" disabled={googleBusy || isSubmitting} onClick={() => { void google(); }}>{googleBusy ? 'Đang kết nối Google…' : 'Tiếp tục với Google'}</button><p className="auth-fine-print"><Link to="/quen-mat-khau">Quên mật khẩu?</Link> · <Link to="/dang-ky">Đăng ký / tiếp tục xác minh</Link></p></Shell>;
+    {STAGING_DEMO ? <p className="auth-fine-print">Bản demo dùng tài khoản đã xác minh. Đăng ký, Google và khôi phục mật khẩu tạm ngừng.</p> : <><button type="button" className="button session-secondary" disabled={googleBusy || isSubmitting} onClick={() => { void google(); }}>{googleBusy ? 'Đang kết nối Google…' : 'Tiếp tục với Google'}</button><p className="auth-fine-print"><Link to="/quen-mat-khau">Quên mật khẩu?</Link> · <Link to="/dang-ky">Đăng ký / tiếp tục xác minh</Link></p></>}</Shell>;
 }
 export function ForgotPasswordPage() {
   usePageTitle('Quên mật khẩu');
@@ -78,6 +79,7 @@ export function ForgotPasswordPage() {
     busy.current = true; setFailure(null);
     try { await verifyPasswordReset(receipt, values.code); resetField('code'); navigate('/dat-lai-mat-khau'); } catch (error) { setFailure(describeApiError(error).message); } finally { busy.current = false; }
   };
+  if (STAGING_DEMO) return <Shell title="Khôi phục mật khẩu tạm ngừng." description="Bản demo dùng tài khoản đã xác minh và mật khẩu hiện có."><Link to="/dang-nhap">Về đăng nhập</Link></Shell>;
   return <Shell title="Tìm lại kết nối." description="Nhận mã đặt lại mật khẩu qua email đã xác minh. Tài khoản chỉ dùng Google có thể tiếp tục bằng Google."><ErrorNotice message={failure} />{receipt && <p role="status" className="auth-notice">{receipt.message}</p>}<form noValidate onSubmit={handleSubmit(submit)} aria-busy={isSubmitting || requestBusy}>
     <div className="auth-field"><label htmlFor="reset-email">Email</label><input id="reset-email" type="email" autoComplete="email" {...register('email')} disabled={Boolean(receipt) || isSubmitting || requestBusy} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'reset-email-error' : undefined} />{errors.email && <p id="reset-email-error" className="auth-field-error">{errors.email.message}</p>}</div>
     {receipt && <div className="auth-field auth-otp-field"><label htmlFor="reset-code">Mã xác thực đặt lại mật khẩu</label><input id="reset-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} {...register('code')} disabled={isSubmitting || requestBusy} aria-invalid={Boolean(errors.code)} aria-describedby="reset-code-hint" />{errors.code && <p className="auth-field-error" role="alert">{errors.code.message}</p>}<p id="reset-code-hint" className="auth-hint">Mã dùng một lần, hiệu lực 5 phút. Không chia sẻ mã.</p></div>}
@@ -98,6 +100,7 @@ export function ResetPasswordPage() {
     busy.current = true; setFailure(null);
     try { await finishPasswordReset(parsed.data.password, parsed.data.confirmPassword); reset(); setDone(true); } catch (error) { setFailure(describeApiError(error).message); } finally { busy.current = false; }
   };
+  if (STAGING_DEMO) return <Shell title="Đặt lại mật khẩu tạm ngừng." description="Bản demo dùng mật khẩu hiện có; không cần yêu cầu OTP mới."><Link to="/dang-nhap">Về đăng nhập</Link></Shell>;
   return <Shell title={done ? 'Mật khẩu đã cập nhật.' : 'Một khởi đầu an toàn.'} description={done ? 'Các phiên cũ đã được thu hồi. Hãy đăng nhập bằng mật khẩu mới.' : 'Tạo mật khẩu riêng gồm ít nhất 12 ký tự, chữ hoa, chữ thường và số; tối đa 72 byte.'}>
     <ErrorNotice message={failure} />{done ? <Link className="button button-dark auth-submit" to="/dang-nhap">Đăng nhập lại</Link> : !readResetGrant() ? <p role="alert">Chưa có phiên đặt lại mật khẩu hợp lệ. <Link to="/quen-mat-khau">Yêu cầu mã mới</Link></p> : <form noValidate onSubmit={handleSubmit(submit)} aria-busy={isSubmitting}>
       <PasswordField id="new-password" label="Mật khẩu mới" error={errors.password?.message}>{type => <input id="new-password" type={type} autoComplete="new-password" {...register('password')} disabled={isSubmitting} aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? 'new-password-error' : undefined} />}</PasswordField>

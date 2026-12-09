@@ -1,4 +1,4 @@
-# Prepared configuration only. Do not create/deploy until docs/RENDER_DEPLOYMENT.md blockers are resolved.
+# Isolated STAGING demo only. Complete docs/STAGING_DEMO.md checks before any deployment.
 services:
   - type: web
     name: maison-doree-api
@@ -12,6 +12,16 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: APP_STAGE
+        value: staging
+      - key: STAGING_DEMO_ENABLED
+        value: "true"
+      - key: STAGING_DEMO_USER_IDS
+        sync: false
+      - key: AUTH_REGISTRATION_ENABLED
+        value: "false"
+      - key: AUTH_EMAIL_ACTIONS_ENABLED
+        value: "false"
       - key: NODE_VERSION
         value: 26.6.0
       - key: API_HOST
@@ -29,7 +39,7 @@ services:
       - key: REALTIME_ENABLED
         value: "true"
       - key: AUTH_OUTBOX_WORKER_ENABLED
-        value: "true"
+        value: "false"
       - key: OUTBOX_KEY_ID
         value: production-v1
       - key: WEB_ORIGIN
@@ -56,6 +66,8 @@ services:
         sync: false
       - key: MAIL_ENABLED
         value: "false"
+      - key: MAIL_PROVIDER
+        value: mailjet
       - key: GOOGLE_ENABLED
         value: "false"
       - key: SMS_ENABLED

@@ -1,6 +1,10 @@
-# Render Free — chuẩn bị backend, 07/12/2026
+# Render Free — chuẩn bị backend, cập nhật 09/12/2026
 
-**CODE_PREPARATION=PASS; DEPLOYMENT=BLOCKED. Chưa tạo hoặc deploy service.** Không migration/seed lại, không sửa SQL local/cloud. User xác nhận chưa có nhà cung cấp email HTTPS/domain gửi; không giả báo OTP thành công.
+**Cập nhật demo 3 tài khoản:** `render.yaml` và `.env.render.example` hiện dùng STAGING khóa đăng ký/email và allowlist đúng 3 ID. Mailjet tạm hoãn theo yêu cầu; không còn chặn bản demo bị giới hạn này. Source gửi mail vẫn giữ. Xem [STAGING_DEMO](STAGING_DEMO.md) cho trạng thái transfer/login và cấu hình mới; các blockers dưới đây vẫn áp dụng cho production đầy đủ.
+
+Login mật khẩu ADMIN/STAFF/CUSTOMER với SQL cloud đã **PASS 33/33 checks**, đối chiếu SQL xác nhận các phiên test đã thu hồi. Chưa triển khai hosting; cần origin/API URL thật và kiểm cookies/realtime trên Render/Vercel.
+
+**CODE_PREPARATION=PASS; DEPLOYMENT=BLOCKED. Chưa tạo hoặc deploy service.** Không migration/seed lại, không sửa SQL local/cloud. Mailjet HTTPS đã tích hợp; credentials và sender Active được kiểm tra thật, nhưng API gửi đang chặn tài khoản. Chưa có email được Mailjet chấp nhận trong lần kiểm tra này. [Cấu hình và bằng chứng Mailjet](MAILJET_SETUP.md).
 
 ## Cấu hình Web Service
 
@@ -32,13 +36,14 @@ Danh sách đầy đủ: [`.env.render.example`](../.env.render.example), không
 | Phiên | `SESSION_COOKIE_SECURE=true`, `SESSION_COOKIE_SAME_SITE=none`, `JWT_ACCESS_TTL_SECONDS=900`, `REFRESH_TOKEN_TTL_DAYS=30`, `SESSION_ABSOLUTE_TTL_DAYS=30` |
 | Google | Chỉ bật `GOOGLE_ENABLED=true` sau khi có `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALLBACK_URL=https://<API-host>/api/v1/auth/google/callback` khớp Google Console; không dùng localhost callback trên cloud |
 | Workers/socket | `AUTH_OUTBOX_WORKER_ENABLED=true`, `AUTH_OUTBOX_POLL_MS=15000`, `REALTIME_ENABLED=true` |
-| Kênh chưa sẵn sàng | `MAIL_ENABLED=false`, `SMS_ENABLED=false`, `VNPAY_ENABLED=false`, `MOMO_ENABLED=false`; không dùng SMTP 587 cho Render Free |
+| Email HTTPS | `MAIL_ENABLED=true`, `MAIL_PROVIDER=mailjet`, `MAILJET_API_KEY`, `MAILJET_SECRET_KEY`, `MAILJET_SENDER_EMAIL`; sender phải Active dưới đúng API key, tài khoản phải được phép gửi. Không dùng SMTP 587 cho Render Free |
+| Kênh chưa sẵn sàng | `SMS_ENABLED=false`, `VNPAY_ENABLED=false`, `MOMO_ENABLED=false` |
 
 Không cần `DATABASE_URL`, `SHADOW_DATABASE_URL`, seed passwords hoặc `VITE_*` trên backend. Không tái tạo khóa mỗi lần restart: có thể làm mất khả năng đọc phiên/outbox còn hiệu lực. Không sao chép tài khoản hoặc token local lên cloud.
 
 ## Blockers trước khi deploy đầy đủ
 
-1. **OTP email HTTPS — BLOCKED_EXTERNAL_CREDENTIALS / NOT_IMPLEMENTED_TRANSPORT.** Source hiện vẫn gửi SMTP đã PASS local; chưa thay đổi transport khi user chưa có provider. Render Free chặn 25/465/587: [SMTP restrictions](https://render.com/articles/can-i-send-email-over-smtp-from-render). Phương án HTTPS qua 443, ví dụ [Resend Send Email](https://resend.com/docs/api-reference/emails/send-email), cần provider credential và sender/domain được xác minh. Chọn provider trước rồi thêm adapter vào `OtpProvider`, dùng lại template và SQL outbox; không thay OTP/JWT nghiệp vụ. Với Resend, dùng outboxId làm Idempotency-Key (giữ 24 giờ), timeout hữu hạn, không redirect/raw-body logs, chỉ SENT khi API xác nhận accepted ID; accepted không chứng minh thư đã tới người nhận. [Idempotency docs](https://resend.com/docs/dashboard/emails/idempotency-keys). Chưa gửi email API thật, không claim PASS.
+1. **OTP email HTTPS — CODE PASS / BLOCKED_PROVIDER_ACCOUNT.** Mailjet v3.1 qua HTTPS/443 đã dùng lại template đăng ký/reset password/mời STAFF và outbox hiện có; timeout 20 giây, không fallback SMTP, không log raw body/credentials/OTP. Chỉ SENT khi API trả thành công và receipt đúng người nhận; `CustomCampaign` theo outboxId + `DeduplicateCampaign` hỗ trợ chống gửi trùng khi retry. API credentials/sender Active PASS, nhưng đúng một lượt gửi thật được user cho phép đã bị từ chối. Sandbox không phát thư xác nhận **HTTP 401 / `mj-0001`: account temporarily blocked, contact support**. Cần Mailjet mở lại quyền gửi, sau đó user cho phép kiểm tra mới; không tự gửi lại hoặc nhận định đã nhận thư. Gmail SMTP local vẫn giữ nguyên. [Hướng dẫn](MAILJET_SETUP.md), [SMTP restrictions](https://render.com/articles/can-i-send-email-over-smtp-from-render).
 2. **Policies production — BLOCKED_CONFIGURATION.** Read-only check thấy 20 keys booking/order/delivery vẫn `isDemo=true`; production chủ động từ chối Booking/Orders. Cần phê duyệt vận hành và quy trình cập nhật có audit riêng; lượt này không sửa setting hoặc tự bỏ kiểm tra isDemo.
 3. **Upload durability — BLOCKED cho chức năng ảnh upload bền vững.** Source hiện lưu file ở `server/uploads/menu`; Render Free không có persistent disk, file mất khi restart/deploy/sleep. Cần object storage/giải pháp bền vững trước khi dùng upload thật. Ảnh seed trong source frontend được giữ. Không tự viết lại Menu/upload trong lượt này. [Filesystem limits](https://render.com/docs/free).
 4. **Origin/OAuth/cookies và tài khoản cloud — cấu hình/nghiệm thu còn thiếu.** Refresh/CSRF hỗ trợ Secure+None cho Vercel/Render, OAuth binding giữ Lax, Origin/CSRF/RBAC giữ nguyên. Browser chặn third-party cookies có thể cần custom domains cùng site hoặc proxy cùng origin; phải test refresh/Google hai host thực, chưa claim production login PASS. Cloud không copy local users; cần account mới xác minh và bootstrap quản trị được bảo vệ (script bootstrap hiện chỉ cho DB local, không chạy chồng lên cloud bằng cách sửa .env).
@@ -49,6 +54,7 @@ Giữ `/api/v1/socket.io`, exact frontend Origin, JWT handshake/room RBAC, SQL e
 
 ## Bằng chứng lượt chuẩn bị
 
+- Cập nhật 09/12: **55/55 targeted Mailjet/outbox/Auth tests PASS** (HTTP và database fixtures được ghi rõ, không phải SQL integration mới); lint/typecheck/build:render PASS. `mailjet:check` xác nhận auth/sender Active; `mailjet:probe` một lần được cho phép nhưng bị từ chối; `mailjet:sandbox` xác nhận account blocked. [Báo cáo](../artifacts/mailjet/sandbox-report.json). Không gửi lại email thật, không chạy suite cũ.
 - **47 targeted tests PASS/0 FAIL**: Render/PORT/proxy/cookie/CORS/CSRF cùng regression cấu hình và crypto/JWT/Google liên quan; không chạy suites SQL/Playwright cũ.
 - `npm run build:render` PASS: Prisma 7.10.1 generate + tsc backend. Source portability check: 79 runtime source files/332 relative imports, 0 lỗi case/Windows subprocess. Driver MSSQL dùng JavaScript và compiler WASM; chưa chạy Linux thực vì máy không có Docker/WSL, **LINUX_RUNTIME=NOT_RUN_ENVIRONMENT**.
 - `npm run lint`, `npm run typecheck` PASS trên root; không chạy migration/seed hoặc Playwright cũ. Các file source cloud còn local từ lượt trước sẽ đi cùng commit chuẩn bị Render, không đưa `.env`, `.env.cloud`, `.env.render` hoặc artifacts lên GitHub.
@@ -59,4 +65,4 @@ Giữ `/api/v1/socket.io`, exact frontend Origin, JWT handshake/room RBAC, SQL e
 
 Kết nối GitHub private repo (cấp quyền đúng repo), New Web Service → Node/Free/main, Root để trống, nhập commands/health path ở bảng, tắt Auto-Deploy trong giai đoạn cấu hình. Điền Environment từ template bằng secret riêng, origin HTTPS thật và callback Google Console chính xác. Không thêm pre-deploy migrate/seed. Chưa bấm Deploy khi blockers quan trọng còn mở.
 
-Sau khi được phép deploy: kiểm logs không có secrets, health/ready 200, TLS SQL từ Render, đăng ký+OTP API thật, refresh/logout/Google callback, CORS không wildcard, Socket.IO hai phiên/reconnect và polling, storage sau restart. Ghi bằng chứng trước khi đánh dấu deployment PASS. Lượt này chỉ chuẩn bị và push source, không tạo Render service.
+Sau khi được phép deploy: kiểm logs không có secrets, health/ready 200, TLS SQL từ Render, đăng ký+OTP API thật, refresh/logout/Google callback, CORS không wildcard, Socket.IO hai phiên/reconnect và polling, storage sau restart. Ghi bằng chứng trước khi đánh dấu deployment PASS. Lượt Mailjet chỉ lưu source/config, chưa commit/push hoặc tạo Render service.

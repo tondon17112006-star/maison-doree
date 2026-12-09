@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { assertEmailActionsEnabled, stagingSettings } from '../../deployment/staging.js';
 import { env } from '../../config/env.js';
 import { AppError } from '../../middlewares/error-handler.js';
 import { createGoogleService, type GoogleService } from './google.service.js';
@@ -24,9 +25,11 @@ export function createSessionRouter(options: { service?: SessionService; google?
   router.get('/customer', requireAuth(service), requireRoles('CUSTOMER'), (_request, response) => response.json({ data: { role: 'CUSTOMER', message: 'Khu vực khách hàng.' } }));
   router.get('/staff', requireAuth(service), requireRoles('STAFF', 'ADMIN'), (_request, response) => response.json({ data: { role: actor(response).user.roleCode, message: 'Khu vực nhân viên.' } }));
   router.get('/admin', requireAuth(service), requireRoles('ADMIN'), (_request, response) => response.json({ data: { role: 'ADMIN', message: 'Khu vực quản trị.' } }));
+  router.use('/password', (_request, _response, next) => { assertEmailActionsEnabled(); next(); });
   router.post('/password/request', requireCsrf, async (request, response) => response.status(202).json({ data: await service.requestReset(request.body, sessionContext(request, response)) }));
   router.post('/password/verify', requireCsrf, async (request, response) => response.json({ data: await service.verifyReset(request.body, sessionContext(request, response)) }));
   router.post('/password/reset', requireCsrf, async (request, response) => { const data = await service.resetPassword(request.body, sessionContext(request, response)); clearBrowserCookie(response, REFRESH_COOKIE); response.json({ data }); });
+  router.use('/google', (_request, _response, next) => { if (stagingSettings().demo) throw new AppError(503, 'GOOGLE_TEMPORARILY_DISABLED', 'Đăng nhập và liên kết Google tạm ngừng trong bản demo. Vui lòng dùng mật khẩu hiện có.'); next(); });
   router.post('/google/start', requireCsrf, async (request, response) => { const result = await google.start(sessionContext(request, response)); setBrowserCookie(response, OAUTH_COOKIE, result.binding, 300000); response.json({ data: { authorizationUrl: result.authorizationUrl } }); });
   router.post('/google/link/start', requireCsrf, requireAuth(service), async (request, response) => { const { password } = linkGoogleSchema.parse(request.body); const result = await google.start(sessionContext(request, response), { actor: actor(response), password }); setBrowserCookie(response, OAUTH_COOKIE, result.binding, 300000); response.json({ data: { authorizationUrl: result.authorizationUrl } }); });
   router.get('/google/callback', async (request, response) => {

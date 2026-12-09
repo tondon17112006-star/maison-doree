@@ -12,6 +12,7 @@ import { readOutboxKey } from '../messaging/messaging.config.js';
 import { googleSettings, sessionSettings } from './session.config.js';
 import { opaqueToken, tokenDigest, unauthorized } from './session.crypto.js';
 import { issueSession, usableUser } from './session.service.js';
+import { assertRegistrationEnabled } from '../../deployment/staging.js';
 import type { SessionActor, SessionContext, SessionOptions, SessionResult } from './session.types.js';
 
 const jwks = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'), { timeoutDuration: 10000, cooldownDuration: 30000 });
@@ -109,6 +110,7 @@ export function createGoogleService(options: SessionOptions & { exchange?: (code
         let user = account?.user;
         if (!user) {
           if (await tx.user.findFirst({ where: { email } })) throw new AppError(409, 'GOOGLE_LINK_REQUIRED', 'Email đã có tài khoản. Hãy đăng nhập bằng mật khẩu rồi liên kết Google trong trang tài khoản.');
+          assertRegistrationEnabled();
           user = await tx.user.create({ data: { email, fullName: identity.name?.replace(/[<>\p{Cc}]/gu, '').trim() || 'Khách Maison Dorée', roleCode: 'CUSTOMER', emailVerifiedAt: at, status: 'ACTIVE', passwordHash: null } });
           await tx.oAuthAccount.create({ data: { provider: 'GOOGLE', providerSubject: identity.sub, userId: user.id } });
         }

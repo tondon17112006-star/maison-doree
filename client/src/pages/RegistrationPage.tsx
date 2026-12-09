@@ -7,6 +7,7 @@ import { describeApiError } from '../services/api';
 import { readRegistrationReceipt, registerCustomer, saveRegistrationReceipt } from '../services/auth';
 import { registrationFormSchema, toRegistrationInput, type RegistrationFormValues } from '../services/registration-validation';
 import '../styles/auth.css';
+import { STAGING_DEMO } from '../config/staging-demo';
 
 function TermsDialog({ onClose }: { onClose: () => void }) {
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -64,6 +65,7 @@ export function RegistrationPage() {
     finally { busy.current = false; setIsRegistering(false); }
   };
 
+  if (STAGING_DEMO) return <div className="auth-page container"><section className="auth-verification-card session-card"><h1>Đăng ký tạm ngừng trong bản demo.</h1><p>Vui lòng đăng nhập bằng tài khoản đã được chuẩn bị và xác minh.</p><Link className="button button-dark" to="/dang-nhap">Về đăng nhập</Link></section></div>;
   return <div className="auth-page container">
     <Link to="/" className="auth-back"><ArrowLeft size={15} aria-hidden="true" /> Về Maison Dorée</Link>
     <div className="auth-shell">

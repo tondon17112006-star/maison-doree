@@ -16,7 +16,7 @@ beforeAll(async()=>{
 afterAll(()=>vi.unstubAllEnvs());
 describe('Render deployment configuration (no SQL writes or provider calls)',()=>{
   it('prefers platform PORT over API_PORT',()=>{expect(parseEnvironment({PORT:'10000',API_PORT:'3000'}).API_PORT).toBe(10000);});
-  it('binds production to all interfaces while preserving local defaults',()=>{expect(parseEnvironment({NODE_ENV:'production',DB_TRUST_SERVER_CERTIFICATE:'false',API_HOST:'127.0.0.1'}).API_HOST).toBe('0.0.0.0');expect(parseEnvironment({}).API_HOST).toBe('127.0.0.1');expect(parseEnvironment({API_PORT:'3030'}).API_PORT).toBe(3030);});
+  it('binds production to all interfaces while preserving local defaults',()=>{expect(parseEnvironment({NODE_ENV:'production',WEB_ORIGIN:'https://frontend.example.invalid',DB_TRUST_SERVER_CERTIFICATE:'false',API_HOST:'127.0.0.1'}).API_HOST).toBe('0.0.0.0');expect(parseEnvironment({}).API_HOST).toBe('127.0.0.1');expect(parseEnvironment({API_PORT:'3030'}).API_PORT).toBe(3030);});
   it.each(['','bad','65536'])('fails closed for invalid PORT %s',PORT=>{expect(()=>parseEnvironment({PORT})).toThrow('API_PORT');});
   it.each(['-1','6','true'])('rejects unbounded/invalid proxy hops %s',TRUST_PROXY_HOPS=>{expect(()=>parseEnvironment({TRUST_PROXY_HOPS})).toThrow('TRUST_PROXY_HOPS');});
   it('keeps local Lax default and requires Secure for cross-site cookies',()=>{expect(sessionCookiePolicy({}).sameSite).toBe('lax');expect(sessionCookiePolicy({SESSION_COOKIE_SECURE:'true',SESSION_COOKIE_SAME_SITE:'none'}).sameSite).toBe('none');expect(()=>sessionCookiePolicy({SESSION_COOKIE_SAME_SITE:'none'})).toThrow();expect(()=>sessionCookiePolicy({SESSION_COOKIE_SAME_SITE:'strict'})).toThrow();});

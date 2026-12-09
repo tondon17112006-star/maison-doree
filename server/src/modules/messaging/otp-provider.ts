@@ -1,7 +1,10 @@
 import nodemailer from 'nodemailer';
-import { readSmtpConfig, readSmsConfig, type MessagingEnvironment, type OtpChannel } from './messaging.config.js';
+import { readEmailConfig, readSmsConfig, type MessagingEnvironment, type OtpChannel } from './messaging.config.js';
 import { otpEmailTemplate, otpSmsTemplate, staffInvitationTemplate } from './otp-template.js';
 import { env } from '../../config/env.js';
+import { SafeDeliveryError } from './delivery-error.js';
+import { sendMailjetOtp } from './mailjet.js';
+export { SafeDeliveryError } from './delivery-error.js';
 
 export interface OtpDeliveryMessage {
   outboxId: string;
@@ -18,18 +21,18 @@ export interface OtpProvider {
   send(message: OtpDeliveryMessage): Promise<void>;
 }
 
-export class SafeDeliveryError extends Error {
-  constructor(readonly safeCode: 'SMTP_SEND_FAILED' | 'SMS_SEND_FAILED' | 'OTP_ENVELOPE_INVALID' | 'OUTBOX_KEY_UNAVAILABLE') { super(safeCode); }
-}
-
 export function createRealOtpProvider(source: MessagingEnvironment = process.env): OtpProvider {
   return {
     async send(message) {
       if (!/^\d{6}$/.test(message.code)) throw new SafeDeliveryError('OTP_ENVELOPE_INVALID');
       if (message.channel === 'EMAIL') {
         if (message.purpose === 'STAFF_INVITE' && (!message.invitationToken || !/^[A-Za-z0-9_.-]{30,512}$/.test(message.invitationToken))) throw new SafeDeliveryError('OTP_ENVELOPE_INVALID');
-        const config = readSmtpConfig(source);
+        const config = readEmailConfig(source);
         if (!/^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(message.destination) || /[\r\n]/.test(message.destination)) throw new SafeDeliveryError('OTP_ENVELOPE_INVALID');
+        const content=message.purpose==='STAFF_INVITE'
+          ?staffInvitationTemplate(message.code,message.expiresAt,`${env.WEB_ORIGIN}/nhan-loi-moi#${new URLSearchParams({challengeId:message.challengeId,verificationToken:message.invitationToken!})}`)
+          :otpEmailTemplate(message.code,message.expiresAt,message.purpose);
+        if(config.provider==='mailjet'){await sendMailjetOtp(config,message,content);return;}
         const transport = nodemailer.createTransport({
           host: config.host, port: config.port, secure: config.secure,
           auth: { user: config.user, pass: config.password },
@@ -44,9 +47,7 @@ export function createRealOtpProvider(source: MessagingEnvironment = process.env
           const sending = transport.sendMail({
             from: { name: 'Maison Dorée', address: config.from }, to: { address: message.destination, name: '' },
             messageId: `<otp-${message.outboxId}@${config.from.split('@')[1]}>`,
-            ...(message.purpose === 'STAFF_INVITE'
-              ? staffInvitationTemplate(message.code, message.expiresAt, `${env.WEB_ORIGIN}/nhan-loi-moi#${new URLSearchParams({ challengeId: message.challengeId, verificationToken: message.invitationToken! })}`)
-              : otpEmailTemplate(message.code, message.expiresAt, message.purpose)),
+            ...content,
             disableFileAccess: true, disableUrlAccess: true,
           });
           const timeout = new Promise<never>((_resolve, reject) => {

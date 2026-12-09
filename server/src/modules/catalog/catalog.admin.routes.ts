@@ -10,6 +10,7 @@ import { createCatalogAdminService, type CatalogAdminService } from './catalog.a
 import { createCatalogUploads, type CatalogUploads } from './catalog.uploads.js';
 import { idSchema } from './catalog.admin.validators.js';
 import { MAX_IMAGE_BYTES } from './catalog.images.js';
+import { stagingSettings } from '../../deployment/staging.js';
 
 const uploadCsrf: RequestHandler = (request, _response, next) => {
   const settings = sessionSettings(), cookie = readCookie(request, 'md_csrf'), header = request.get('X-CSRF-Token') ?? '';
@@ -33,7 +34,7 @@ export function createCatalogAdminRouter(options: { service?: CatalogAdminServic
   router.post('/menu-items/:id/images', requireCsrf, async (request, response) => response.status(201).json({ data: await service.addImage(idSchema.parse(request.params.id), request.body, actor(response).user.id) }));
   router.patch('/menu-items/:id/images/:imageId', requireCsrf, async (request, response) => response.json({ data: await service.updateImage(idSchema.parse(request.params.id), idSchema.parse(request.params.imageId), request.body, actor(response).user.id) }));
   router.delete('/menu-items/:id/images/:imageId', requireCsrf, async (request, response) => { await service.deleteImage(idSchema.parse(request.params.id), idSchema.parse(request.params.imageId), request.body, actor(response).user.id); response.status(204).end(); });
-  router.post('/uploads', uploadCsrf, express.raw({ type: () => true, limit: MAX_IMAGE_BYTES }), async (request, response) => response.status(201).json({ data: await uploads.upload(request.body as Buffer, request.get('Content-Type')?.split(';')[0] ?? '', actor(response).user.id) }));
+  router.post('/uploads', (_request, _response, next) => { if (stagingSettings().demo) throw new AppError(503, 'DEMO_UPLOAD_TEMPORARILY_DISABLED', 'Bản demo chưa có kho ảnh bền vững. Vui lòng dùng ảnh có sẵn; tạm ngừng upload ảnh mới.'); next(); }, uploadCsrf, express.raw({ type: () => true, limit: MAX_IMAGE_BYTES }), async (request, response) => response.status(201).json({ data: await uploads.upload(request.body as Buffer, request.get('Content-Type')?.split(';')[0] ?? '', actor(response).user.id) }));
   return router;
 }
 export function createCatalogMediaRouter(uploads = createCatalogUploads()) {

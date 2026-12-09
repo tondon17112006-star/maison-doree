@@ -43,7 +43,7 @@ try{
   const result=await new Promise<{status:number|null;stdout:string}>((resolve,reject)=>{const child=spawn(process.execPath,['--input-type=module','-'],{cwd:cloudRoot,env,stdio:['pipe','pipe','pipe']});let stdout='';child.stdout.on('data',data=>{stdout+=String(data);});child.stderr.resume();child.on('error',reject);const timer=setTimeout(()=>child.kill(),60000);child.on('close',status=>{clearTimeout(timer);resolve({status,stdout});});child.stdin.end(code);});
   if(result.status!==0)throw new Error('COMPILED_PRODUCTION_SMOKE_FAILED');report.runtime=JSON.parse(result.stdout.trim());
   const rows=await db.restaurantSetting.findMany({where:{OR:[{key:{startsWith:'booking.'}},{key:{startsWith:'order.'}},{key:'delivery.baseFeeVnd'}]},select:{key:true,isDemo:true}});
-  report.productionPolicyBlockers=rows.filter(r=>r.isDemo).map(r=>r.key);report.mailHttps='BLOCKED: provider selection/credentials/sender and HTTPS adapter not configured';
+  report.productionPolicyBlockers=rows.filter(r=>r.isDemo).map(r=>r.key);report.mailHttps='MAILJET_HTTPS_ADAPTER_IMPLEMENTED: auth/sender/real acceptance checked separately by mailjet:check/probe; not exercised by this read-only DB check';
   const after=await snapshot();if(JSON.stringify(before)!==JSON.stringify(after))throw new Error('CLOUD_DATA_CHANGED_DURING_READONLY_CHECK');report.cloudRowCountsSettingsHistoryUnchanged=true;report.tableCount=Object.keys(after.counts).length;
   report.status='PREPARATION_CHECKS_PASS_DEPLOYMENT_BLOCKED';
 }catch(e){report.status='BLOCKED';report.error=safeCloudFailure(e,cloud);process.exitCode=2;}

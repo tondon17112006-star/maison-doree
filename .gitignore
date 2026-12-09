@@ -43,6 +43,7 @@ logs/
 *.bacpac
 *.dacpac
 *.dump
+*.json.enc
 
 # Editor and operating system files
 .idea/

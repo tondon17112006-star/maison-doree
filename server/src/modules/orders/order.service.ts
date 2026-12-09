@@ -1,6 +1,7 @@
 import { createHash,randomBytes,randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { env } from '../../config/env.js';
+import { requiresLivePolicies } from '../../deployment/staging.js';
 import { getPrismaClient } from '../../config/prisma.js';
 import { Prisma,type Order } from '../../generated/prisma/client.js';
 import { AppError } from '../../middlewares/error-handler.js';
@@ -23,7 +24,7 @@ export function createOrderService(options:{db?:AuthDatabase;now?:()=>Date;setti
   const now=()=>options.now?.()??new Date();
   const run=<T>(work:(tx:Tx)=>Promise<T>)=>authTransaction(options.db??getPrismaClient(),async tx=>{await acquireAuthLocks(tx,['reservation:write']);await acquireAuthLocks(tx,['order:write']);return work(tx);});
   const prefix=options.settingsNamespace??'';
-  const policy=async(tx:Tx)=>readOrderPolicy((await tx.restaurantSetting.findMany({where:{OR:[{key:{startsWith:`${prefix}order.`}},{key:`${prefix}delivery.baseFeeVnd`}]}})).map(row=>({...row,key:row.key.slice(prefix.length)})),env.NODE_ENV==='production');
+  const policy=async(tx:Tx)=>readOrderPolicy((await tx.restaurantSetting.findMany({where:{OR:[{key:{startsWith:`${prefix}order.`}},{key:`${prefix}delivery.baseFeeVnd`}]}})).map(row=>({...row,key:row.key.slice(prefix.length)})),requiresLivePolicies({ ...process.env, NODE_ENV: env.NODE_ENV }));
   async function identity(tx:Tx,actor:SessionActor,staff=false){const u=await tx.user.findUnique({where:{id:actor.user.id}});if(!u||u.deletedAt||u.status!=='ACTIVE'||(!u.emailVerifiedAt&&!u.phoneVerifiedAt))throw new AppError(403,'VERIFICATION_REQUIRED','Vui lòng xác minh tài khoản.');if(staff?!['STAFF','ADMIN'].includes(u.roleCode):u.roleCode!=='CUSTOMER')throw new AppError(403,'ROLE_FORBIDDEN','Bạn không có quyền sử dụng chức năng này.');return u;}
   async function owner(tx:Tx,id:string,actor:SessionActor){const row=await tx.order.findUnique({where:{id}});await identity(tx,actor,actor.user.roleCode!=='CUSTOMER');if(!row||(actor.user.roleCode==='CUSTOMER'&&row.customerId?.toLowerCase()!==actor.user.id.toLowerCase()))throw missing();return row;}
   async function payment(tx:Tx,id:string,total:string){const rows=await tx.payment.findMany({where:{orderId:id},include:{refund:true}}),values=await exactMoney(tx,'Payments',rows.map(r=>r.id));let received=0n;for(const r of rows)if(r.status==='SUCCEEDED'&&r.refund?.status!=='SUCCEEDED')received+=BigInt(values.get(r.id.toLowerCase())!.amount!);const uncertain=rows.some(r=>r.status==='PROCESSING'||(r.status==='PENDING'&&r.method!=='CASH')||(r.refund&&['REQUESTED','PROCESSING'].includes(r.refund.status)));return{received,uncertain,status:BigInt(total)===0n?'NOT_REQUIRED':received>=BigInt(total)?'PAID':received>0n?'PARTIALLY_PAID':rows.some(r=>r.status==='REFUNDED'||r.refund?.status==='SUCCEEDED')?'REFUNDED':uncertain?'PENDING':'UNPAID'};}

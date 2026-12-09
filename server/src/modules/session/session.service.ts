@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { accountAllowedInEnvironment } from '../../deployment/staging.js';
 import { compare, hash } from 'bcryptjs';
 import { ZodError } from 'zod';
 import { env } from '../../config/env.js';
@@ -21,7 +22,7 @@ let dummyHash: Promise<string> | undefined;
 const badCredentials = () => new AppError(401, 'LOGIN_INVALID', 'Thông tin đăng nhập chưa đúng hoặc tài khoản chưa thể sử dụng.');
 const badReset = () => new AppError(400, 'RESET_INVALID', 'Mã hoặc phiên đặt lại mật khẩu không hợp lệ, đã dùng hoặc hết hạn.');
 export function usableUser(user: User | null): user is User {
-  return Boolean(user && !(user.isDemo && env.NODE_ENV === 'production') && user.status === 'ACTIVE' && !user.deletedAt && ['CUSTOMER', 'STAFF', 'ADMIN'].includes(user.roleCode) && (user.emailVerifiedAt || user.phoneVerifiedAt));
+  return Boolean(user && accountAllowedInEnvironment(user, { ...process.env, NODE_ENV: env.NODE_ENV }) && user.status === 'ACTIVE' && !user.deletedAt && ['CUSTOMER', 'STAFF', 'ADMIN'].includes(user.roleCode) && (user.emailVerifiedAt || user.phoneVerifiedAt));
 }
 export function publicUser(user: User, googleLinked: boolean): PublicUser {
   return { id: user.id, fullName: user.fullName, email: user.email, phone: user.phone, roleCode: user.roleCode as PublicUser['roleCode'], emailVerified: Boolean(user.emailVerifiedAt), phoneVerified: Boolean(user.phoneVerifiedAt), googleLinked, hasPassword: Boolean(user.passwordHash) };

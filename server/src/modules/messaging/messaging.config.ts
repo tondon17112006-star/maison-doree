@@ -1,4 +1,5 @@
 import { AppError } from '../../middlewares/error-handler.js';
+import { assertEmailActionsEnabled } from '../../deployment/staging.js';
 
 export type OtpChannel = 'EMAIL' | 'SMS';
 export type MessagingEnvironment = Record<string, string | undefined>;
@@ -31,6 +32,25 @@ export function readSmtpConfig(source: MessagingEnvironment) {
   return { host, port, user, password: source.SMTP_PASSWORD!, from, secure: source.SMTP_SECURE === 'true' };
 }
 
+export function readMailjetConfig(source: MessagingEnvironment) {
+  const fields=['MAILJET_API_KEY','MAILJET_SECRET_KEY','MAILJET_SENDER_EMAIL'];
+  const missing=fields.filter(key=>!source[key]?.trim());
+  if(missing.length)unavailable(missing);
+  const apiKey=source.MAILJET_API_KEY!,secretKey=source.MAILJET_SECRET_KEY!,from=source.MAILJET_SENDER_EMAIL!.trim();
+  if(!/^[A-Za-z0-9_-]{16,256}$/.test(apiKey))unavailable(['MAILJET_API_KEY']);
+  if(!/^[A-Za-z0-9_-]{16,256}$/.test(secretKey))unavailable(['MAILJET_SECRET_KEY']);
+  if(!/^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(from)||/[\r\n]/.test(from))unavailable(['MAILJET_SENDER_EMAIL']);
+  return {apiKey,secretKey,from};
+}
+export function readEmailConfig(source: MessagingEnvironment) {
+  assertEmailActionsEnabled(source);
+  if(source.MAIL_ENABLED!=='true')unavailable(['MAIL_ENABLED']);
+  const provider=source.MAIL_PROVIDER||(source.NODE_ENV==='production'?'mailjet':'smtp');
+  if(provider==='mailjet')return {provider,...readMailjetConfig(source)} as const;
+  if(provider==='smtp')return {provider,...readSmtpConfig(source)} as const;
+  return unavailable(['MAIL_PROVIDER']);
+}
+
 export function readSmsConfig(source: MessagingEnvironment) {
   const missing = ['SMS_PROVIDER', 'SMS_ACCOUNT_SID', 'SMS_AUTH_TOKEN', 'SMS_FROM'].filter(key => !source[key]?.trim());
   if (source.SMS_ENABLED !== 'true') unavailable(['SMS_ENABLED', ...missing]);
@@ -47,6 +67,6 @@ export function readSmsConfig(source: MessagingEnvironment) {
 
 export function assertRealChannelConfigured(channel: OtpChannel, source: MessagingEnvironment): void {
   readOutboxKey(source);
-  if (channel === 'EMAIL') readSmtpConfig(source);
+  if (channel === 'EMAIL') readEmailConfig(source);
   else readSmsConfig(source);
 }
